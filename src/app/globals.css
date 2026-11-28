@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/*
+ * ─────────────────────────────────────────────
+ *  BRAND TOKENS: sampled from the Decimerix logo
+ *  navy   #102C54  wordmark "Decimerix"
+ *  green  #267856  "FINALUTIONS"
+ *  teal   #18685C  D mark gradient
+ *  mint   #3CA874  D mark highlight
+ *  Change colours and fonts here only.
+ * ─────────────────────────────────────────────
+ */
+@theme {
+  --color-navy-950: #081a33;
+  --color-navy-900: #0c284c;
+  --color-navy-800: #102c54;
+  --color-navy-700: #1c3d6b;
+  --color-navy-600: #34527d;
+  --color-navy-500: #52698c;
+
+  --color-brand-900: #14513f;
+  --color-brand-700: #1d6447;
+  --color-brand-600: #267856;
+  --color-brand-500: #2f8a63;
+  --color-brand-400: #3ca874;
+  --color-brand-100: #e3f2ea;
+  --color-brand-50: #f1f8f4;
+
+  --color-teal-700: #18685c;
+  --color-teal-500: #2a7e6c;
+  --color-teal-100: #e1efec;
+
+  --color-ink: #102c54;
+  --color-body: #3d4f68;
+  --color-muted: #5b6b80;
+  --color-line: #e2e8ef;
+  --color-surface: #f6f8fb;
+  --color-paper: #ffffff;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(16 44 84 / 0.04), 0 8px 24px -12px rgb(16 44 84 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(16 44 84 / 0.05), 0 18px 40px -18px rgb(16 44 84 / 0.25);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--color-brand-100); color: var(--color-navy-900); }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) { .container-page { padding-inline: 2rem; } }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-brand-600);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-brand-400);
+  }
+
+  .field-label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--color-ink); margin-bottom: 0.375rem; }
+  .field-input {
+    width: 100%;
+    border: 1px solid #cfd8e3;
+    background: #fff;
+    border-radius: 0.625rem;
+    padding: 0.7rem 0.85rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field-input::placeholder { color: #8a98ab; }
+  .field-input:hover { border-color: #b3c0cf; }
+  .field-input:focus { outline: none; border-color: var(--color-brand-500); box-shadow: 0 0 0 3px rgb(47 138 99 / 0.18); }
+  .field-input[aria-invalid="true"] { border-color: #c2410c; box-shadow: 0 0 0 3px rgb(194 65 12 / 0.12); }
+  .field-error { margin-top: 0.375rem; font-size: 0.8125rem; color: #b33a0a; }
+  .field-hint { margin-top: 0.375rem; font-size: 0.8125rem; color: var(--color-muted); }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgb(16 44 84 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(16 44 84 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+/* Scroll reveal, progressively enhanced by <Reveal>. Content stays visible without JS. */
+.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
