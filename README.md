@@ -1,6 +1,6 @@
 # Decimerix Finalutions website
 
-Website for Decimerix Finalutions, a team of accounting professionals that provides bookkeeping, accounting, GST and TDS compliance support and MIS reporting to startups and SMEs.
+Marketing site for Decimerix Finalutions: monthly bookkeeping and GST filing for small businesses. Fully remote, based in Chennai, India.
 
 Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Zod. Hosted on Vercel.
 
@@ -8,35 +8,33 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Zod. Hosted on 
 
 | Route | Purpose |
 |---|---|
-| `/` | Home: hero, introduction, services, why Decimerix, engagement process, pricing overview, call to action |
-| `/about` | About Us: positioning, support areas, values, client profile |
-| `/services` | Six service sections with jump navigation and enquiry links |
-| `/pricing` | Volume tiers, pricing factors, interactive calculator, FAQs |
+| `/` | Home: what we do, packages overview, how it works |
+| `/about` | About Us, values, "not a CA firm" note |
+| `/services` | Bookkeeping, GST filing, TDS add-on, additional services |
+| `/pricing` | Packages, inclusions, fee notes, TDS, transaction definition, estimator, FAQs |
+| `/gst-filing` | GST landing page for ads, with enquiry form |
 | `/contact` | Contact channels and enquiry form |
+| `/terms` | Service terms |
 | `/privacy` | Privacy policy (DPDP Act, 2023) |
-| `/api/enquiry` | Server endpoint for both forms |
+| `/api/enquiry` | Server endpoint for the enquiry form |
+
+`/gst` redirects permanently to `/gst-filing`.
 
 ## 2. Where to change things
 
 | Task | File |
 |---|---|
-| Change prices, tier ranges or tier inclusions | `src/config/pricing.ts` |
-| Change complexity scoring for the calculator | `complexityRules` in `src/config/pricing.ts` |
-| Add, remove or edit services | `src/config/services.ts` |
-| Contact details, response time, navigation, SEO text | `src/config/site.ts` |
-| Add the Google Business Profile or LinkedIn link | `profiles` in `src/config/site.ts` |
+| Prices, setup fees, package volume bands, inclusions, fee notes, add-ons, transaction definition | `src/config/pricing.ts` |
+| Service sections and enquiry form service list | `src/config/services.ts` |
+| Contact details, location, social links, response time, navigation, SEO text | `src/config/site.ts` |
+| Google Business Profile link (TODO) | `social.googleBusinessProfile` in `src/config/site.ts` |
 | Brand colours and fonts | `@theme` block in `src/app/globals.css` |
-| Logo | `public/brand/` (original file preserved, unaltered) |
+| Content Security Policy | `next.config.ts` |
+| Logo | `public/brand/decimerix-logo.webp` (original source kept in `assets/brand-source/`, not deployed) |
 
-### Setting a price
+### Changing a price
 
-Each tier has `monthlyFrom: null`, which displays "Quoted after review". To publish an indicative starting price, set a number:
-
-```ts
-{ id: "starter", ..., monthlyFrom: 7500 }   // shows "₹7,500 / month onwards"
-```
-
-Every price on the site, including the calculator, updates automatically. All prices are labelled indicative, and the calculator always states that it is not a quotation.
+Edit the `packages` array in `src/config/pricing.ts`. A monthly value of `null` shows "Custom quote". Package cards, the estimator, the GST page, metadata and enquiry emails all read from this file.
 
 ## 3. Local development
 
@@ -54,7 +52,7 @@ npm run dev
 
 Without `RESEND_API_KEY` or `ENQUIRY_WEBHOOK_URL`, form submissions are logged to the terminal in development. In production, a missing delivery channel returns an error that directs visitors to email or WhatsApp.
 
-Other commands: `npm run build`, `npm run start`, `npm run typecheck`.
+Other commands: `npm run build`, `npm run start`, `npm run typecheck`. `npm run lint` calls `next lint`, which Next.js 16 removed; ESLint is not configured in this repository.
 
 ## 4. Deployment and environment
 
@@ -63,8 +61,9 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md).
 ## 5. Security measures on forms
 
 - Shared Zod validation in the browser and on the server.
+- Required consent linked to the terms and privacy policy.
 - Honeypot field and a minimum fill time to filter bots silently.
 - Same origin check, JSON only, 20 KB body limit.
 - Rate limit of 5 submissions per IP per 10 minutes for each server instance.
 - All values are HTML escaped in emails; no data is stored on the website itself.
-- Security headers: HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy.
+- Security headers: Content-Security-Policy, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy.

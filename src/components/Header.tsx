@@ -12,11 +12,12 @@ import { track } from "@/lib/analytics";
 export function Logo({ className = "h-10 w-auto sm:h-11" }: { className?: string }) {
   return (
     <Image
-      src="/brand/decimerix-logo-trimmed.png"
+      src="/brand/decimerix-logo.webp"
       alt={`${site.name} logo`}
-      width={837}
-      height={225}
+      width={491}
+      height={132}
       priority
+      unoptimized
       className={className}
     />
   );
@@ -91,7 +92,7 @@ export function Header() {
             <Icon name="phone" className="h-4 w-4" />
             {site.contact.phoneDisplay}
           </a>
-          <Link href="/pricing#calculator" className={buttonClass("primary", "md", "max-sm:hidden")}>
+          <Link href="/pricing#estimator" className={buttonClass("primary", "md", "max-sm:hidden")}>
             Get a Free Quote
           </Link>
           <button
@@ -131,7 +132,7 @@ export function Header() {
             ))}
           </ul>
           <div className="mt-6 grid gap-3">
-            <Link href="/pricing#calculator" className={buttonClass("primary", "lg")}>
+            <Link href="/pricing#estimator" className={buttonClass("primary", "lg")}>
               Get a Free Quote
             </Link>
             <a href={site.contact.phoneHref} className={buttonClass("secondary", "lg")}>

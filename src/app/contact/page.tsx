@@ -7,35 +7,16 @@ import { mailtoHref, site, whatsappHref } from "@/config/site";
 import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us: Free Consultation for Bookkeeping and GST Support",
+  title: "Contact Us: Bookkeeping and GST Filing Enquiries",
   description:
-    "Contact Decimerix Finalutions for bookkeeping, accounting, GST and TDS compliance support. Email info@decimerix.com, call or WhatsApp +91 76039 88816, or send an enquiry.",
+    "Contact Decimerix Finalutions for monthly bookkeeping and GST filing. Email info@decimerix.com, call or WhatsApp +91 76039 88816. Fully remote, based in Chennai.",
   path: "/contact",
 });
 
 const channels = [
-  {
-    icon: "whatsapp" as const,
-    title: "WhatsApp",
-    value: site.contact.phoneDisplay,
-    href: whatsappHref(),
-    note: "Fastest way to reach our team",
-    external: true,
-  },
-  {
-    icon: "phone" as const,
-    title: "Call us",
-    value: site.contact.phoneDisplay,
-    href: site.contact.phoneHref,
-    note: "Speak to a member of our team",
-  },
-  {
-    icon: "mail" as const,
-    title: "Email",
-    value: site.contact.email,
-    href: mailtoHref("Accounting services enquiry"),
-    note: `We respond ${site.responseTime}`,
-  },
+  { icon: "whatsapp" as const, title: "WhatsApp", value: site.contact.phoneDisplay, href: whatsappHref(), external: true },
+  { icon: "phone" as const, title: "Call", value: site.contact.phoneDisplay, href: site.contact.phoneHref },
+  { icon: "mail" as const, title: "Email", value: site.contact.email, href: mailtoHref("Accounting enquiry") },
 ];
 
 export default function ContactPage() {
@@ -44,16 +25,16 @@ export default function ContactPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact Us", path: "/contact" }])} />
       <PageHero
         eyebrow="Contact us"
-        title="Let us understand your accounting requirements."
-        intro="Tell us about your business and the support you need. A free initial consultation helps us recommend the right scope and fee."
+        title="Tell us what you need."
+        intro={`We reply ${site.responseTime}. ${site.workMode}, based in ${site.location.city}.`}
       />
 
-      <section className="py-16 sm:py-20">
+      <section className="py-16">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
           <div>
             <h2 className="text-2xl font-bold">{site.name}</h2>
             <p className="mt-1 text-brand-600">{site.tagline}</p>
-            <ul className="mt-8 grid gap-4">
+            <ul className="mt-7 grid gap-4">
               {channels.map((c) => (
                 <li key={c.title}>
                   <a
@@ -67,26 +48,22 @@ export default function ContactPage() {
                     <span className="min-w-0">
                       <span className="block text-sm font-medium text-muted">{c.title}</span>
                       <span className="block truncate font-display text-lg font-bold text-navy-800">{c.value}</span>
-                      <span className="block text-sm text-muted">{c.note}</span>
                     </span>
                   </a>
                 </li>
               ))}
             </ul>
-            <div className="mt-8 rounded-2xl border border-line bg-surface p-5 text-[0.9375rem] leading-relaxed">
-              <h3 className="font-bold">What happens next?</h3>
-              <ol className="mt-3 list-decimal space-y-1.5 pl-5">
-                <li>We review your enquiry and contact you to understand your business.</li>
-                <li>We assess your transaction volume and current accounting process.</li>
-                <li>We share a proposed scope, deliverables and monthly fee for your approval.</li>
-              </ol>
-            </div>
+            <ol className="mt-8 list-decimal space-y-1.5 rounded-2xl border border-line bg-surface p-5 pl-10 text-[0.9375rem] leading-relaxed">
+              <li>We review your enquiry and call you.</li>
+              <li>We check your volume and current books.</li>
+              <li>You get the package, fee and deliverables in writing.</li>
+            </ol>
           </div>
 
           <div className="rounded-3xl border border-line bg-white p-6 shadow-lift sm:p-9">
-            <h2 className="text-2xl font-bold">Send us an enquiry</h2>
-            <p className="mt-2 text-muted">Fields marked with * are required.</p>
-            <div className="mt-7">
+            <h2 className="text-2xl font-bold">Send an enquiry</h2>
+            <p className="mt-1 text-muted">Fields marked * are required.</p>
+            <div className="mt-6">
               <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface" />}>
                 <ContactForm />
               </Suspense>

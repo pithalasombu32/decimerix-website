@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /** Last reviewed date: update whenever the policy text changes. */
-const lastUpdated = "28 November 2026";
+const lastUpdated = "2 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -27,10 +27,10 @@ export default function PrivacyPage() {
 
             <section>
               <h2>1. Data we collect</h2>
-              <p className="mt-3">When you submit an enquiry or use the pricing calculator, we collect the details you provide:</p>
+              <p className="mt-3">When you submit an enquiry, we collect the details you provide:</p>
               <ul className="mt-3">
                 <li>Name, business name, email address and phone number.</li>
-                <li>Information about your business, such as business type, transaction volume, bank accounts, GST registrations, locations and software used.</li>
+                <li>Information about your business, such as the service you need and your monthly transaction volume.</li>
                 <li>Any description of your requirements that you choose to share.</li>
               </ul>
               <p className="mt-3">

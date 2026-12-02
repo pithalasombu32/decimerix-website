@@ -23,6 +23,7 @@ Set these in **Project → Settings → Environment Variables**. The template is
 | `ENQUIRY_WEBHOOK_URL` | No | Second delivery channel (Google Sheets, Zapier, Make, CRM) |
 | `ENQUIRY_WEBHOOK_SECRET` | No | Sent as `X-Webhook-Secret` to the webhook |
 | `NEXT_PUBLIC_GA_ID` | No | Google Analytics 4 ID. Vercel Analytics needs no key |
+| `NEXT_PUBLIC_META_PIXEL_ID` | No | Meta Pixel ID (digits only). Leave empty to keep the Pixel off |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | No | Google Search Console verification code |
 
 Redeploy after changing any variable.
@@ -52,28 +53,33 @@ Do not delete existing `MX` or email `TXT` records; they keep `info@decimerix.co
 
 ## 5. Enable analytics
 
-- **Vercel Analytics:** in **Project → Analytics**, select **Enable**. Page views and these custom events are recorded: `click_whatsapp`, `click_call`, `enquiry_submitted`, `quote_submitted`.
+- **Vercel Analytics:** in **Project → Analytics**, select **Enable**. Page views and these custom events are recorded: `click_whatsapp`, `click_call`, `enquiry_submitted`.
 - **Google Analytics 4 (optional):** set `NEXT_PUBLIC_GA_ID`. The same events are sent to GA4.
+- **Meta Pixel (optional):** set `NEXT_PUBLIC_META_PIXEL_ID`. The Pixel loads only when this is set, and a successful enquiry also fires a `Lead` event. The Content Security Policy allows Facebook hosts only when the ID is set, so redeploy after adding it.
 
 ## 6. Search engine setup
 
 1. In Google Search Console, add the `https://www.decimerix.com` property and verify it with `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` or a DNS record.
 2. Submit `https://www.decimerix.com/sitemap.xml`.
-3. When the Google Business Profile verification completes, add its public URL to `profiles` in `src/config/site.ts` and use `https://www.decimerix.com` as the website on the profile.
+3. When the Google Business Profile verification completes, add its public URL to `social.googleBusinessProfile` in `src/config/site.ts` and use `https://www.decimerix.com` as the website on the profile.
 
-## 7. Optional hardening
+## 7. Content Security Policy
+
+`next.config.ts` builds the CSP at build time. Google Analytics and Meta Pixel hosts are allowed only when their env vars are set; Vercel toolbar hosts only on preview deployments. `script-src` and `style-src` keep `'unsafe-inline'` because Next.js App Router uses inline scripts and React uses inline styles; `'unsafe-eval'` is never allowed. If you add a new third-party script, add its host there.
+
+## 8. Optional hardening
 
 - **Global rate limiting:** the built-in limiter works per server instance. For a strict global limit, add a Vercel Firewall rate limit rule on `/api/enquiry`, or replace `src/lib/rate-limit.ts` with Upstash Redis.
 - **Bot protection:** Cloudflare Turnstile can be added to both forms if spam increases.
 
-## 8. Pre-launch checklist
+## 9. Pre-launch checklist
 
 | Check | Status |
 |---|---|
 | `RESEND_API_KEY` set and domain verified | Pending |
-| Test contact form and calculator on production | Pending |
+| Test the enquiry form and estimator on production | Pending |
 | Confirm the "respond within one business day" commitment in `site.ts` | Pending |
-| Indicative prices set in `pricing.ts` (optional) | Pending |
+| Prices in `src/config/pricing.ts` match the approved price list | Done |
 | Domain connected | Pending |
 | Search Console verified and sitemap submitted | Pending |
-| Google Business Profile URL added to `profiles` | Pending verification |
+| Google Business Profile URL added to `social.googleBusinessProfile` | Pending verification |

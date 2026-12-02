@@ -182,16 +182,26 @@ export function Consent({ checked, onChange, error }: { checked: boolean; onChan
           name="consent"
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}
+          required
+          aria-required="true"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "consent-error" : undefined}
           className="mt-1 h-4 w-4 shrink-0 accent-brand-600"
         />
         <span>
-          I agree that Decimerix Finalutions may use these details to respond to my enquiry, as described in the{" "}
+          I agree to the{" "}
+          <Link href="/terms" className="font-semibold text-brand-600 underline underline-offset-2">
+            terms
+          </Link>{" "}
+          and to Decimerix Finalutions using these details to respond, as set out in the{" "}
           <Link href="/privacy" className="font-semibold text-brand-600 underline underline-offset-2">
             privacy policy
           </Link>
           .
+          <span className="text-brand-600" aria-hidden="true">
+            {" "}
+            *
+          </span>
         </span>
       </label>
       {error && (

@@ -2,236 +2,166 @@
  * ─────────────────────────────────────────────────────────────
  *  CENTRAL PRICING CONFIGURATION
  * ─────────────────────────────────────────────────────────────
- *  Update prices here only. Every price on the website reads from this file.
+ *  Every price on the website reads from this file. Change figures here only.
  *
- *  monthlyFrom: indicative starting monthly fee in INR (a number, e.g. 7500),
- *               or null to show "Quoted after review" instead of a price.
- *
- *  No price shown on the website is a confirmed quotation. The final monthly
- *  fee is always confirmed after Decimerix reviews volume and scope.
+ *  A price of null renders as "Custom quote".
+ *  Fees are monthly professional fees in INR. Decimerix is not GST registered,
+ *  so no GST is added to these figures.
  */
 
-export type Tier = {
-  id: "starter" | "growth" | "business" | "professional" | "enterprise";
+export type PlanId = "bookkeeping" | "books-gst";
+
+export type Package = {
+  id: "micro" | "small" | "medium";
   name: string;
+  /** Display label, shown exactly as approved. */
+  volumeLabel: string;
+  /** Numeric range used by code. Small is 101 to 500 inclusive; Medium is 501 and above. */
   min: number;
-  max: number | null; // null means no upper limit
-  rangeLabel: string;
-  monthlyFrom: number | null;
-  bestFor: string;
-  includes: string[];
-  highlighted?: boolean;
+  max: number | null;
+  badge?: string;
+  monthly: Record<PlanId, number | null>;
+  setup: { amount: number; from?: boolean };
 };
 
-export const pricingSettings = {
-  currency: "INR",
-  currencySymbol: "₹",
-  /** Text shown when monthlyFrom is null */
-  onRequestLabel: "Quoted after review",
-  /** Shown beside a configured price */
-  priceSuffix: "/ month onwards",
-  taxNote: "GST is charged additionally where applicable.",
-  disclaimer:
-    "Fees shown are indicative. The final monthly fee is confirmed in writing after we review your transaction volume and scope of work. GST is charged additionally where applicable.",
-};
-
-export const tiers: Tier[] = [
+export const packages: Package[] = [
   {
-    id: "starter",
-    name: "Starter",
+    id: "micro",
+    name: "Micro",
+    volumeLabel: "Up to 100",
     min: 0,
     max: 100,
-    rangeLabel: "Up to 100 transactions a month",
-    monthlyFrom: null,
-    bestFor: "Early stage startups and new businesses",
-    includes: [
-      "Monthly bookkeeping",
-      "Bank reconciliation",
-      "GST return preparation support",
-      "Monthly summary report",
-    ],
+    monthly: { bookkeeping: 3000, "books-gst": 4000 },
+    setup: { amount: 3000 },
   },
   {
-    id: "growth",
-    name: "Growth",
+    id: "small",
+    name: "Small",
+    volumeLabel: "101–500",
     min: 101,
-    max: 300,
-    rangeLabel: "101 to 300 transactions a month",
-    monthlyFrom: null,
-    bestFor: "Growing startups and small businesses",
-    includes: [
-      "Everything in Starter",
-      "Payables and receivables tracking",
-      "GSTR-2B and ITC reconciliation",
-      "Monthly profit and loss statement",
-    ],
-    highlighted: true,
+    max: 500,
+    badge: "Most popular",
+    monthly: { bookkeeping: 6000, "books-gst": 7000 },
+    setup: { amount: 5000 },
   },
   {
-    id: "business",
-    name: "Business",
-    min: 301,
-    max: 600,
-    rangeLabel: "301 to 600 transactions a month",
-    monthlyFrom: null,
-    bestFor: "Established SMEs with regular activity",
-    includes: [
-      "Everything in Growth",
-      "TDS computation and return support",
-      "Monthly closing with balance sheet",
-      "Basic MIS report",
-    ],
-  },
-  {
-    id: "professional",
-    name: "Professional",
-    min: 601,
-    max: 1000,
-    rangeLabel: "601 to 1,000 transactions a month",
-    monthlyFrom: null,
-    bestFor: "High volume businesses and multi location SMEs",
-    includes: [
-      "Everything in Business",
-      "Detailed MIS and variance analysis",
-      "Budget versus actual reporting",
-      "Priority turnaround",
-    ],
-  },
-  {
-    id: "enterprise",
-    name: "Enterprise",
-    min: 1001,
+    id: "medium",
+    name: "Medium",
+    volumeLabel: "500+",
+    min: 501,
     max: null,
-    rangeLabel: "Above 1,000 transactions a month",
-    monthlyFrom: null,
-    bestFor: "Large volumes, multiple entities or registrations",
-    includes: [
-      "Dedicated accounting team",
-      "Custom reporting and dashboards",
-      "Multi entity and multi GSTIN support",
-      "Scope designed around your business",
-    ],
+    monthly: { bookkeeping: null, "books-gst": null },
+    setup: { amount: 8000, from: true },
   },
 ];
 
-/** Factors that move the fee within or beyond a tier. Shown on the Pricing page. */
-export const pricingFactors = [
-  { title: "Bank accounts", text: "Each additional bank account adds reconciliation work." },
-  { title: "GST registrations", text: "Every GSTIN needs its own returns and reconciliation." },
-  { title: "Branches and locations", text: "Multiple locations add tracking and consolidation." },
-  { title: "Inventory accounting", text: "Stock records, valuation and cost of goods sold." },
-  { title: "Payroll", text: "Monthly payroll entries and statutory deduction reconciliation." },
-  { title: "Software entities", text: "Each company or entity maintained in the software." },
-  { title: "GST and TDS scope", text: "Which returns and reconciliations we take ownership of." },
-  { title: "Reporting needs", text: "Frequency and depth of MIS and management reports." },
-  { title: "Transaction complexity", text: "Foreign currency, multi level approvals or unusual entries." },
+export const plans: { id: PlanId; name: string; short: string }[] = [
+  { id: "bookkeeping", name: "Bookkeeping", short: "Bookkeeping" },
+  { id: "books-gst", name: "Books + GST filing", short: "Books + GST" },
 ];
 
-export const formatINR = (n: number) =>
-  `${pricingSettings.currencySymbol}${n.toLocaleString("en-IN")}`;
+export const customQuoteLabel = "Custom quote";
 
-export const tierPriceLabel = (tier: Tier) =>
-  tier.monthlyFrom == null ? pricingSettings.onRequestLabel : `${formatINR(tier.monthlyFrom)} ${pricingSettings.priceSuffix}`;
+export const formatINR = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-/* ───────────── Calculator logic ───────────── */
-
-export const volumeBands = [
-  { value: "0-50", label: "Up to 50", estimate: 50 },
-  { value: "51-100", label: "51 to 100", estimate: 100 },
-  { value: "101-200", label: "101 to 200", estimate: 200 },
-  { value: "201-300", label: "201 to 300", estimate: 300 },
-  { value: "301-450", label: "301 to 450", estimate: 450 },
-  { value: "451-600", label: "451 to 600", estimate: 600 },
-  { value: "601-800", label: "601 to 800", estimate: 800 },
-  { value: "801-1000", label: "801 to 1,000", estimate: 1000 },
-  { value: "1001+", label: "Above 1,000", estimate: 1001 },
-] as const;
-
-export type VolumeBand = (typeof volumeBands)[number]["value"];
-
-export const tierForVolume = (count: number): Tier =>
-  tiers.find((t) => count >= t.min && (t.max === null || count <= t.max)) ?? tiers[tiers.length - 1];
-
-export const tierForBand = (band: string): Tier => {
-  const b = volumeBands.find((v) => v.value === band);
-  return tierForVolume(b ? b.estimate : 0);
+export const monthlyLabel = (p: Package, plan: PlanId) => {
+  const v = p.monthly[plan];
+  return v == null ? customQuoteLabel : formatINR(v);
 };
 
-export type ScopeInput = {
-  bankAccounts: number;
-  gstRegistrations: number;
-  branches: number;
-  inventory: boolean;
-  payroll: boolean;
-  services: string[];
-  reportingFrequency: "monthly" | "quarterly" | "none";
-};
+export const setupLabel = (p: Package) => `${p.setup.from ? "From " : ""}${formatINR(p.setup.amount)}`;
 
-export type EngagementCategory = {
-  id: "standard" | "extended" | "complex";
-  label: string;
-  description: string;
-  score: number;
-};
+/** Lowest published monthly fee, used in short "from" copy. */
+export const lowestMonthly = Math.min(
+  ...packages.flatMap((p) => Object.values(p.monthly).filter((v): v is number => v != null)),
+);
 
-/**
- * Complexity scoring. Adjust weights and thresholds here if Decimerix
- * changes how it classifies engagements.
- */
-export const complexityRules = {
-  bankAccounts: [
-    { above: 2, points: 1 },
-    { above: 5, points: 2 },
+/** Volume bands used by the estimator and the enquiry form, one per package. */
+export const volumeOptions = packages.map((p) => ({ value: p.id, label: `${p.volumeLabel} transactions a month` }));
+
+export const packageById = (id: string) => packages.find((p) => p.id === id);
+
+/* ───────────── What each plan includes ───────────── */
+
+export const bookkeepingIncludes = [
+  "Recording of sales, purchases, expenses, receipts, payments and journals",
+  "Bank and cash reconciliation",
+  "Monthly profit and loss, balance sheet and trial balance",
+];
+
+export const gstIncludes = [
+  "GSTR-1 and GSTR-3B (monthly or QRMP)",
+  "ITC reconciliation with GSTR-2B",
+  "GST payment computation",
+];
+
+/* ───────────── Fee notes ───────────── */
+
+export const feeNotes = [
+  "Fees are monthly professional fees: the amount you pay today.",
+  "Decimerix is not GST registered, so no GST is added. If registration becomes required (service turnover over ₹20 lakh in a financial year), GST will apply on top of the fee and you will be told in advance.",
+  "Fully remote. Books are kept in Zoho Books, Tally or Xero. You pay the software licence to the vendor.",
+  "You pay GST, TDS and other tax deposits at actuals.",
+  "No annual prepayment discount.",
+];
+
+export const setupNote =
+  "The one-time setup fee covers standard onboarding: chart of accounts, opening balances and basic configuration. A fuller or messy migration is quoted as ERP implementation.";
+
+export const backlogNote =
+  "Backlog clean-up is a separate one-time fee, quoted from transaction count and the condition of the records. It is not part of the monthly package or the setup fee.";
+
+/* ───────────── Add-ons and additional services ───────────── */
+
+export const tdsAddOn = {
+  title: "TDS add-on",
+  pricing: "Quoted on volume: deductees, challans and returns per quarter.",
+  note: "Not included in any package.",
+  includes: [
+    "TDS computation",
+    "Challan 281 support (you pay the tax)",
+    "Quarterly 24Q and 26Q returns",
+    "Form 16 and Form 16A",
   ],
-  gstRegistrations: [
-    { above: 1, points: 1 },
-    { above: 3, points: 2 },
-  ],
-  branches: [
-    { above: 1, points: 1 },
-    { above: 4, points: 2 },
-  ],
-  inventory: 1,
-  payroll: 1,
-  monthlyReporting: 1,
-  servicesAbove: { count: 3, points: 1 },
-  thresholds: { extended: 2, complex: 5 },
 };
 
-const stepPoints = (value: number, steps: { above: number; points: number }[]) =>
-  steps.reduce((acc, s) => (value > s.above ? Math.max(acc, s.points) : acc), 0);
+export const additionalServices = [
+  { title: "GST registration", text: "New registration, amendments and cancellation." },
+  { title: "GSTR-9", text: "Annual return reconciliation and filing." },
+  {
+    title: "Accounting process evaluation",
+    text: "Practical recommendations on documentation and month-end close.",
+  },
+  {
+    title: "ERP implementation",
+    text: "Setup or migration in Zoho Books, Tally or Xero: chart of accounts, masters, opening balances and training as needed. Separate from the package setup fee.",
+  },
+  { title: "Backlog clean-up", text: "Catch-up of past periods, quoted from transaction count and record condition." },
+  { title: "ITR and payroll", text: "Quoted on request." },
+];
 
-export const engagementCategory = (input: ScopeInput): EngagementCategory => {
-  const r = complexityRules;
-  let score = 0;
-  score += stepPoints(input.bankAccounts, r.bankAccounts);
-  score += stepPoints(input.gstRegistrations, r.gstRegistrations);
-  score += stepPoints(input.branches, r.branches);
-  if (input.inventory) score += r.inventory;
-  if (input.payroll) score += r.payroll;
-  if (input.reportingFrequency === "monthly") score += r.monthlyReporting;
-  if (input.services.length > r.servicesAbove.count) score += r.servicesAbove.points;
+/* ───────────── What counts as a transaction ───────────── */
 
-  if (score >= r.thresholds.complex)
-    return {
-      id: "complex",
-      label: "Comprehensive engagement",
-      description:
-        "Your scope covers several registrations, accounts or functions. We will design a dedicated engagement and confirm the fee after a detailed review.",
-      score,
-    };
-  if (score >= r.thresholds.extended)
-    return {
-      id: "extended",
-      label: "Extended scope engagement",
-      description:
-        "Your requirements go beyond core bookkeeping. The fee will reflect the additional reconciliations and reporting involved.",
-      score,
-    };
-  return {
-    id: "standard",
-    label: "Standard engagement",
-    description: "Your requirements fit a standard monthly engagement within the selected tier.",
-    score,
-  };
-};
+export const transactionDefinition =
+  "A transaction is one accounting document or entry posted to the books, whatever the rupee amount. A multi-line invoice or bill is still one. An invoice and its later payment are two transactions.";
+
+export const countedOnce = [
+  "Sales invoice",
+  "Purchase bill",
+  "Expense",
+  "Credit or debit note",
+  "Receipt",
+  "Payment",
+  "Bank or cash entry that needs recording, including bank fees, interest and charges",
+  "Journal, including payroll journals",
+  "Contra or transfer between your own accounts, counted once, not once per account",
+];
+
+export const notCounted = [
+  "Opening balances set during setup",
+  "Auto-generated system entries, such as tax lines on an invoice already counted, or automatic rounding",
+  "A bank-feed match that only clears a receipt or payment already counted",
+  "Quotes, purchase orders, proformas, delivery challans and other non-ledger documents",
+  "Duplicate imports",
+  "Statement opening or closing balance rows and summary totals",
+];

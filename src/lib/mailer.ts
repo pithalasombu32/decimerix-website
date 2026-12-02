@@ -1,7 +1,7 @@
 import "server-only";
 import { site } from "@/config/site";
-import { serviceOptions } from "@/config/services";
-import { engagementCategory, tierForBand, volumeBands } from "@/config/pricing";
+import { serviceLabel } from "@/config/services";
+import { monthlyLabel, packageById, plans, setupLabel, type PlanId } from "@/config/pricing";
 import type { EnquiryInput } from "./enquiry-schema";
 
 const esc = (v: unknown) =>
@@ -12,62 +12,37 @@ const esc = (v: unknown) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-const serviceLabel = (id: string) => serviceOptions.find((s) => s.value === id)?.label ?? id;
-
 export type EnquirySummary = { subject: string; rows: [string, string][]; replyTo: string; name: string };
 
+/** Plan implied by the selected service, when the service maps to a package. */
+const planForService = (service: string): PlanId | null =>
+  service === "bookkeeping" ? "bookkeeping" : service === "bookkeeping-gst" ? "books-gst" : null;
+
 export const summarise = (data: EnquiryInput): EnquirySummary => {
-  if (data.type === "contact") {
-    return {
-      subject: `Website enquiry: ${serviceLabel(data.service)} from ${data.name}`,
-      replyTo: data.email,
-      name: data.name,
-      rows: [
-        ["Enquiry type", "Contact form"],
-        ["Name", data.name],
-        ["Business name", data.businessName || "Not provided"],
-        ["Email", data.email],
-        ["Phone", data.phone],
-        ["Service", serviceLabel(data.service)],
-        ["Requirement", data.message],
-      ],
-    };
+  const pkg = data.volume ? packageById(data.volume) : undefined;
+  const plan = (data.plan || planForService(data.service)) as PlanId | null;
+  const planName = plan ? plans.find((p) => p.id === plan)?.name : undefined;
+
+  const rows: [string, string][] = [
+    ["Name", data.name],
+    ["Business name", data.businessName || "Not provided"],
+    ["Email", data.email],
+    ["Phone", data.phone],
+    ["Service", serviceLabel(data.service)],
+    ["Monthly transactions", pkg ? `${pkg.volumeLabel} (${pkg.name})` : data.volume === "unsure" ? "Not sure" : "Not provided"],
+  ];
+  if (pkg && plan) {
+    const fee = pkg.monthly[plan] == null ? monthlyLabel(pkg, plan) : `${monthlyLabel(pkg, plan)} a month`;
+    rows.push(["Indicative package", `${pkg.name}, ${planName}: ${fee}, setup ${setupLabel(pkg)}`]);
   }
-  const tier = tierForBand(data.volume);
-  const category = engagementCategory({
-    bankAccounts: data.bankAccounts,
-    gstRegistrations: data.gstRegistrations,
-    branches: data.branches,
-    inventory: data.inventory,
-    payroll: data.payroll,
-    services: data.services,
-    reportingFrequency: data.reportingFrequency,
-  });
-  const band = volumeBands.find((b) => b.value === data.volume)?.label ?? data.volume;
+  rows.push(["Requirement", data.message]);
+
+  const tag = pkg ? ` (${pkg.name})` : "";
   return {
-    subject: `Quote request: ${data.businessName} (${tier.name} tier, ${category.label})`,
+    subject: `Website enquiry: ${serviceLabel(data.service)}${tag} from ${data.name}`,
     replyTo: data.email,
     name: data.name,
-    rows: [
-      ["Enquiry type", "Pricing calculator quote request"],
-      ["Business name", data.businessName],
-      ["Contact person", data.name],
-      ["Email", data.email],
-      ["Phone", data.phone],
-      ["Business type", data.businessType],
-      ["Monthly transactions", band],
-      ["Indicative tier", tier.name],
-      ["Engagement category", `${category.label} (complexity score ${category.score})`],
-      ["Bank accounts", String(data.bankAccounts)],
-      ["GST registrations", String(data.gstRegistrations)],
-      ["Branches or locations", String(data.branches)],
-      ["Accounting software", data.software],
-      ["Inventory accounting", data.inventory ? "Required" : "Not required"],
-      ["Payroll support", data.payroll ? "Required" : "Not required"],
-      ["Reporting", data.reportingFrequency],
-      ["Services selected", data.services.map(serviceLabel).join(", ")],
-      ["Additional requirements", data.notes || "None"],
-    ],
+    rows,
   };
 };
 
@@ -81,17 +56,16 @@ ${s.rows
   )
   .join("\n")}
 </table>
-<p style="font-size:12px;color:#5b6b80">Submitted from ${esc(site.url)} on ${esc(new Date().toISOString())}</p>
+<p style="font-size:12px;color:#5b6b80">Indicative package figures are from the website price list, not a quotation. Submitted from ${esc(site.url)} on ${esc(new Date().toISOString())}</p>
 </body></html>`;
 
 const toText = (s: EnquirySummary) => `${s.subject}\n\n${s.rows.map(([k, v]) => `${k}: ${v}`).join("\n")}`;
 
 const confirmationHtml = (s: EnquirySummary) => `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#102c54;line-height:1.6">
 <p>Dear ${esc(s.name)},</p>
-<p>Thank you for contacting ${esc(site.name)}. We have received your enquiry and a member of our team will respond ${esc(site.responseTime)}.</p>
-<p>If your requirement is urgent, you can reach us on WhatsApp or by phone at ${esc(site.contact.phoneDisplay)}.</p>
-<p>Regards,<br/>${esc(site.name)}<br/>${esc(site.tagline)}</p>
-<p style="font-size:12px;color:#5b6b80">Any fee indicated on our website is indicative. The final monthly fee is confirmed after we review your transaction volume and scope.</p>
+<p>Thank you for contacting ${esc(site.name)}. We have received your enquiry and will respond ${esc(site.responseTime)}.</p>
+<p>If it is urgent, reach us on WhatsApp or by phone at ${esc(site.contact.phoneDisplay)}.</p>
+<p>Regards,<br/>${esc(site.name)}</p>
 </body></html>`;
 
 export type DeliveryResult = { delivered: boolean; channel: string; error?: string };
@@ -167,4 +141,3 @@ export async function deliverEnquiry(data: EnquiryInput): Promise<DeliveryResult
   }
   return { delivered: false, channel: "failed", error: errors.join("; ") };
 }
-
