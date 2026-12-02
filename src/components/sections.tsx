@@ -41,7 +41,7 @@ export function WhyChoose() {
   const points: { icon: AnyIcon; title: string; text: string }[] = [
     { icon: "eye", title: "Published prices", text: "Monthly fees by transaction volume. No surprises." },
     { icon: "target", title: "Reconciled every month", text: "Bank, cash and GST input credit checked before close." },
-    { icon: "software", title: "Your software", text: "Zoho Books, Tally or Xero. You keep the licence and the data." },
+    { icon: "software", title: "Your software", text: "Zoho Books, Tally or Xero. Your data stays in your account." },
     { icon: "chat", title: "Fully remote", text: "Based in Chennai, working with businesses across India." },
   ];
   return (

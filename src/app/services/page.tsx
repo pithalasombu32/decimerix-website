@@ -82,7 +82,7 @@ export default function ServicesPage() {
 
       <section className="border-y border-line bg-surface py-16">
         <div className="container-page grid gap-8 lg:grid-cols-2 lg:items-center">
-          <SectionHeading eyebrow="Software" title="Your books, your licence." />
+          <SectionHeading eyebrow="Software" title="Your books, your account." />
           <div data-reveal>
             <ul className="flex flex-wrap gap-3">
               {software.map((s) => (
@@ -92,7 +92,7 @@ export default function ServicesPage() {
               ))}
             </ul>
             <p className="mt-4 leading-relaxed">
-              You pay the software licence to the vendor. We work in your account, so the data stays yours.
+              We work in your own account, so the data stays yours.
             </p>
           </div>
         </div>

@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 
 const faqs = [
   { q: "Monthly or quarterly returns?", a: "Either. We file GSTR-1 and GSTR-3B monthly or under QRMP, whichever applies to you." },
-  { q: "Who pays the GST?", a: "You pay the tax at actuals. We compute the amount payable each period and share it with you." },
+  { q: "Can you register my business for GST?", a: "Yes. GST registration, amendments and cancellation are priced on request." },
   { q: "Do I need bookkeeping too?", a: "Yes. GST filing comes with bookkeeping, so returns are prepared from reconciled books." },
 ];
 
@@ -69,14 +69,14 @@ export default function GstFilingPage() {
                 <CheckItem key={i}>{i}</CheckItem>
               ))}
             </ul>
-            <p className="mt-4 text-sm text-muted">Books kept in {softwareList}. You pay the licence and the tax at actuals.</p>
+            <p className="mt-4 text-sm text-muted">Books kept in {softwareList}.</p>
           </div>
         </div>
       </section>
 
       <section className="border-y border-line bg-surface py-16">
         <div className="container-page">
-          <SectionHeading eyebrow="Prices" title="Books + GST filing." intro="Monthly professional fees. No GST is added: we are not GST registered." />
+          <SectionHeading eyebrow="Prices" title="Books + GST filing." intro="Monthly fees, including bookkeeping." />
           <PackageCards plan="books-gst" ctaHref="/gst-filing" ctaHash="#enquire" />
         </div>
       </section>

@@ -26,10 +26,6 @@ export const metadata: Metadata = pageMetadata({
 
 const faqs = [
   { q: "What counts as a transaction?", a: transactionDefinition },
-  {
-    q: "Is GST added to the fee?",
-    a: "No. Decimerix is not GST registered, so the fee shown is what you pay. If registration becomes required later, you will be told in advance.",
-  },
   { q: "Is TDS included?", a: `No. ${tdsAddOn.title} is ${tdsAddOn.pricing.charAt(0).toLowerCase()}${tdsAddOn.pricing.slice(1)}` },
   { q: "Do you handle backlog?", a: backlogNote },
 ];

@@ -81,7 +81,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Pricing"
               title="Priced by monthly transactions."
-              intro="Monthly professional fees. No GST is added: we are not GST registered."
+              intro="Monthly fees for bookkeeping alone, or with GST filing."
             />
             <ButtonLink href="/pricing" variant="secondary" arrow className="self-start lg:self-auto">
               Full pricing

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/ui";
-import { site, softwareList } from "@/config/site";
+import { site } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -50,8 +50,6 @@ export default function TermsPage() {
               <h2>3. Your responsibilities</h2>
               <ul className="mt-3">
                 <li>Supply complete and accurate records, and tell us about anything that affects your books.</li>
-                <li>Pay the licence for your accounting software ({softwareList}) directly to the vendor.</li>
-                <li>Pay GST, TDS and other tax deposits directly, at actuals.</li>
               </ul>
               <p className="mt-3">Our work relies on the records you provide. Incomplete or late records can affect it.</p>
             </section>
