@@ -31,7 +31,7 @@ export const site = {
   responseTime: "within one business day",
   defaultTitle: "Monthly Bookkeeping and GST Filing for Small Businesses | Decimerix Finalutions",
   defaultDescription:
-    "Monthly bookkeeping and GST filing for small businesses. Fully remote, based in Chennai, India. Clear monthly fees from ₹3,000 on Zoho Books, Tally or Xero.",
+    "Monthly bookkeeping and GST filing for small businesses. Fully remote, based in Chennai, India. Fees based on transaction volume. Zoho Books, Tally or Xero.",
   keywords: [
     "bookkeeping services",
     "monthly bookkeeping services",

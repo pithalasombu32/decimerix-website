@@ -3,16 +3,13 @@ import { Suspense } from "react";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { Icon } from "@/components/Icon";
 import { CheckItem, SectionHeading, buttonClass } from "@/components/ui";
-import { PackageCards } from "@/components/sections";
-import { bookkeepingIncludes, formatINR, gstIncludes, packages } from "@/config/pricing";
+import { bookkeepingIncludes, gstIncludes } from "@/config/pricing";
 import { site, softwareList, whatsappHref } from "@/config/site";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
-const gstFrom = formatINR(Math.min(...packages.map((p) => p.monthly["books-gst"]).filter((v): v is number => v != null)));
-
 export const metadata: Metadata = pageMetadata({
   title: "GST Filing for Small Businesses",
-  description: `GST filing with monthly bookkeeping for small businesses, from ${gstFrom} a month. GSTR-1, GSTR-3B and ITC reconciliation. Fully remote, based in Chennai.`,
+  description: "GST filing with monthly bookkeeping for small businesses. GSTR-1, GSTR-3B and ITC reconciliation. Fees based on transaction volume. Fully remote, based in Chennai.",
   path: "/gst-filing",
   keywords: ["GST filing services", "GSTR-1 and GSTR-3B filing", "GST return filing for small business"],
 });
@@ -38,7 +35,7 @@ export default function GstFilingPage() {
             </p>
             <h1 className="mt-3 text-4xl font-bold leading-[1.1] sm:text-5xl">GST filing for small businesses.</h1>
             <p className="mt-5 text-lg leading-relaxed sm:text-xl">
-              Returns filed from reconciled books, from {gstFrom} a month including bookkeeping.
+              Returns filed from reconciled books, with monthly bookkeeping. Fees based on your transaction volume.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#enquire" className={buttonClass("primary", "lg")}>
@@ -75,9 +72,17 @@ export default function GstFilingPage() {
       </section>
 
       <section className="border-y border-line bg-surface py-16">
-        <div className="container-page">
-          <SectionHeading eyebrow="Prices" title="Books + GST filing." intro="Monthly fees, including bookkeeping." />
-          <PackageCards plan="books-gst" ctaHref="/gst-filing" ctaHash="#enquire" />
+        <div className="container-page grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
+          <SectionHeading
+            eyebrow="Pricing"
+            title="Priced on your transaction volume."
+            intro="Your monthly fee depends on how many transactions you have each month. Tell us your volume and we will send a quote."
+          />
+          <div data-reveal className="flex flex-wrap gap-3 lg:justify-end">
+            <a href="#enquire" className={buttonClass("primary", "lg")}>
+              Request a quote <Icon name="arrow" className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -95,7 +100,7 @@ export default function GstFilingPage() {
             </dl>
           </div>
           <div id="enquire" className="scroll-mt-24 rounded-3xl border border-line bg-white p-6 shadow-lift sm:p-9">
-            <h2 className="text-2xl font-bold">Start GST filing</h2>
+            <h2 className="text-2xl font-bold">Request a quote</h2>
             <p className="mt-1 text-muted">We reply {site.responseTime}.</p>
             <div className="mt-6">
               <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface" />}>

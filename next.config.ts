@@ -76,7 +76,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/about-us", destination: "/about", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
-      { source: "/quote", destination: "/pricing#estimator", permanent: false },
+      { source: "/quote", destination: "/contact", permanent: false },
       { source: "/gst", destination: "/gst-filing", permanent: true },
     ];
   },

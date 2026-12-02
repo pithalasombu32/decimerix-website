@@ -33,9 +33,10 @@
   --color-ink: #102c54;
   --color-body: #3d4f68;
   --color-muted: #5b6b80;
-  --color-line: #e2e8ef;
-  --color-surface: #f6f8fb;
-  --color-paper: #ffffff;
+  /* Subtle silver page background; cards and inputs stay white for contrast. */
+  --color-line: #dce2e9;
+  --color-surface: #e9edf2;
+  --color-paper: #f3f5f8;
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;

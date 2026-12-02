@@ -1,87 +1,32 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  CENTRAL PRICING CONFIGURATION
+ *  PRICING CONTENT
  * ─────────────────────────────────────────────────────────────
- *  Every price on the website reads from this file. Change figures here only.
+ *  Prices are NOT published on the website for now. Fees are quoted after an
+ *  enquiry, based on monthly transaction volume and scope.
  *
- *  A price of null renders as "Custom quote".
- *  Fees are monthly professional fees in INR. Decimerix is not GST registered,
- *  so no GST is added to these figures.
+ *  Do not add fee figures to this file unless they are meant to be public:
+ *  anything here can end up in the page HTML or browser bundle.
+ *  The earlier price list is in git history (commit 6a42055, src/config/pricing.ts).
  */
 
-export type PlanId = "bookkeeping" | "books-gst";
-
-export type Package = {
-  id: "micro" | "small" | "medium";
-  name: string;
-  /** Display label, shown exactly as approved. */
-  volumeLabel: string;
-  /** Numeric range used by code. Small is 101 to 500 inclusive; Medium is 501 and above. */
-  min: number;
-  max: number | null;
-  badge?: string;
-  monthly: Record<PlanId, number | null>;
-  setup: { amount: number; from?: boolean };
-};
-
-export const packages: Package[] = [
+/** How fees are set, shown on the pricing page. No figures. */
+export const pricingBasis = [
   {
-    id: "micro",
-    name: "Micro",
-    volumeLabel: "Up to 100",
-    min: 0,
-    max: 100,
-    monthly: { bookkeeping: 3000, "books-gst": 4000 },
-    setup: { amount: 3000 },
+    title: "Transaction volume",
+    text: "Your monthly fee is set by how many transactions you have each month.",
   },
   {
-    id: "small",
-    name: "Small",
-    volumeLabel: "101–500",
-    min: 101,
-    max: 500,
-    badge: "Most popular",
-    monthly: { bookkeeping: 6000, "books-gst": 7000 },
-    setup: { amount: 5000 },
+    title: "Bookkeeping, with or without GST",
+    text: "Choose bookkeeping alone, or bookkeeping with GST filing.",
   },
   {
-    id: "medium",
-    name: "Medium",
-    volumeLabel: "500+",
-    min: 501,
-    max: null,
-    monthly: { bookkeeping: null, "books-gst": null },
-    setup: { amount: 8000, from: true },
+    title: "One-time setup",
+    text: "A setup fee covers onboarding. Add-ons and one-off work are quoted separately.",
   },
 ];
 
-export const plans: { id: PlanId; name: string; short: string }[] = [
-  { id: "bookkeeping", name: "Bookkeeping", short: "Bookkeeping" },
-  { id: "books-gst", name: "Books + GST filing", short: "Books + GST" },
-];
-
-export const customQuoteLabel = "Custom quote";
-
-export const formatINR = (n: number) => `₹${n.toLocaleString("en-IN")}`;
-
-export const monthlyLabel = (p: Package, plan: PlanId) => {
-  const v = p.monthly[plan];
-  return v == null ? customQuoteLabel : formatINR(v);
-};
-
-export const setupLabel = (p: Package) => `${p.setup.from ? "From " : ""}${formatINR(p.setup.amount)}`;
-
-/** Lowest published monthly fee, used in short "from" copy. */
-export const lowestMonthly = Math.min(
-  ...packages.flatMap((p) => Object.values(p.monthly).filter((v): v is number => v != null)),
-);
-
-/** Volume bands used by the estimator and the enquiry form, one per package. */
-export const volumeOptions = packages.map((p) => ({ value: p.id, label: `${p.volumeLabel} transactions a month` }));
-
-export const packageById = (id: string) => packages.find((p) => p.id === id);
-
-/* ───────────── What each plan includes ───────────── */
+export const quoteNote = "Tell us your approximate monthly transactions and what you need. We will send you a quote.";
 
 export const bookkeepingIncludes = [
   "Recording of sales, purchases, expenses, receipts, payments and journals",
@@ -107,7 +52,7 @@ export const backlogNote =
 
 export type AddOn = { id: string; title: string; pricing: string; includes: string[]; enquiry: string };
 
-/** Separate add-ons. Not included in any package; no published price. */
+/** Separate add-ons. Not included in the monthly fee. */
 export const addOns: AddOn[] = [
   {
     id: "tds",

@@ -1,12 +1,7 @@
 /**
  * Central service catalogue. The Services page, home highlights, footer and
- * enquiry form all read from this file. Prices come from ./pricing.
+ * enquiry form all read from this file. No prices are published.
  */
-
-import { formatINR, packages } from "./pricing";
-
-const fromPrice = (plan: "bookkeeping" | "books-gst") =>
-  formatINR(Math.min(...packages.map((p) => p.monthly[plan]).filter((v): v is number => v != null)));
 
 export type IconName =
   | "ledger"
@@ -50,7 +45,7 @@ export const services: Service[] = [
       "Bank and cash reconciliation",
       "Monthly profit and loss, balance sheet and trial balance",
     ],
-    pricing: `From ${fromPrice("bookkeeping")} a month. See packages on the Pricing page.`,
+    pricing: "Priced on your monthly transaction volume.",
     enquiry: "bookkeeping",
   },
   {
@@ -60,7 +55,7 @@ export const services: Service[] = [
     description: "Add GST filing to your bookkeeping package. Returns are prepared from reconciled books.",
     icon: "gst",
     items: ["GSTR-1 and GSTR-3B (monthly or QRMP)", "ITC reconciliation with GSTR-2B", "GST payment computation"],
-    pricing: `From ${fromPrice("books-gst")} a month with bookkeeping.`,
+    pricing: "Priced with bookkeeping, on your monthly transaction volume.",
     enquiry: "bookkeeping-gst",
   },
   {

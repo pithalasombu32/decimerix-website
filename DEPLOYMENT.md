@@ -77,9 +77,9 @@ Do not delete existing `MX` or email `TXT` records; they keep `info@decimerix.co
 | Check | Status |
 |---|---|
 | `RESEND_API_KEY` set and domain verified | Pending |
-| Test the enquiry form and estimator on production | Pending |
+| Test the enquiry and quote forms on production | Pending |
 | Confirm the "respond within one business day" commitment in `site.ts` | Pending |
-| Prices in `src/config/pricing.ts` match the approved price list | Done |
+| Prices not published; quote requests only | Done |
 | Domain connected | Pending |
 | Search Console verified and sitemap submitted | Pending |
 | Google Business Profile URL added to `social.googleBusinessProfile` | Pending verification |

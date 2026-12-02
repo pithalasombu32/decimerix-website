@@ -1,10 +1,7 @@
 import { z } from "zod";
-import { packages, plans } from "@/config/pricing";
 import { enquiryServices } from "@/config/services";
 
 const serviceIds = enquiryServices.map((s) => s.value) as [string, ...string[]];
-const volumeIds = ["unsure", ...packages.map((p) => p.id as string)] as [string, ...string[]];
-const planIds = plans.map((p) => p.id) as [string, ...string[]];
 
 const trimmed = (min: number, max: number, label: string) =>
   z
@@ -27,18 +24,14 @@ const email = z
   .max(254, "Email is too long.")
   .email("Enter a valid email address.");
 
-const optionalEnum = (ids: [string, ...string[]]) => z.enum(ids).optional().or(z.literal(""));
-
 export const enquirySchema = z.object({
   name: trimmed(2, 80, "Name"),
   businessName: z.string().trim().max(120, "Business name is too long.").optional().or(z.literal("")),
   email,
   phone,
   service: z.enum(serviceIds, { error: "Please select a service." }),
-  /** Package volume band from the estimator or the form; optional. */
-  volume: optionalEnum(volumeIds),
-  /** Plan chosen in the estimator; optional. */
-  plan: optionalEnum(planIds),
+  /** Approximate monthly transactions, as typed by the visitor; optional free text. */
+  volume: z.string().trim().max(40, "Keep this under 40 characters.").optional().or(z.literal("")),
   message: trimmed(10, 2000, "Requirement description"),
   consent: z.literal(true, { error: "Please accept the privacy policy and terms to continue." }),
   /** Honeypot, must stay empty. */

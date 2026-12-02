@@ -47,7 +47,7 @@ export function Header() {
   return (
     <>
     <header
-      className={`sticky top-0 z-50 border-b bg-white/90 backdrop-blur-md transition-shadow ${
+      className={`sticky top-0 z-50 border-b bg-paper/90 backdrop-blur-md transition-shadow ${
         scrolled ? "border-line shadow-[0_6px_20px_-16px_rgb(16_44_84/0.35)]" : "border-transparent"
       }`}
     >
@@ -92,7 +92,7 @@ export function Header() {
             <Icon name="phone" className="h-4 w-4" />
             {site.contact.phoneDisplay}
           </a>
-          <Link href="/pricing#estimator" className={buttonClass("primary", "md", "max-sm:hidden")}>
+          <Link href="/contact" className={buttonClass("primary", "md", "max-sm:hidden")}>
             Get a Free Quote
           </Link>
           <button
@@ -112,7 +112,7 @@ export function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[4.5rem] z-[60] overflow-y-auto border-t border-line bg-white lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-[4.5rem] z-[60] overflow-y-auto border-t border-line bg-paper lg:hidden"
       >
         <nav aria-label="Mobile" className="container-page py-6">
           <ul className="divide-y divide-line">
@@ -132,7 +132,7 @@ export function Header() {
             ))}
           </ul>
           <div className="mt-6 grid gap-3">
-            <Link href="/pricing#estimator" className={buttonClass("primary", "lg")}>
+            <Link href="/contact" className={buttonClass("primary", "lg")}>
               Get a Free Quote
             </Link>
             <a href={site.contact.phoneHref} className={buttonClass("secondary", "lg")}>

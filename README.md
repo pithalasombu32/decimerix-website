@@ -11,7 +11,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Zod. Hosted on 
 | `/` | Home: what we do, packages overview, how it works |
 | `/about` | About Us, values, "not a CA firm" note |
 | `/services` | Bookkeeping, GST filing, TDS add-on, additional services |
-| `/pricing` | Packages, inclusions, fee notes, TDS, transaction definition, estimator, FAQs |
+| `/pricing` | How fees are set (by transaction volume), inclusions, add-ons, transaction definition, FAQs, quote form |
 | `/gst-filing` | GST landing page for ads, with enquiry form |
 | `/contact` | Contact channels and enquiry form |
 | `/terms` | Service terms |
@@ -24,17 +24,17 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Zod. Hosted on 
 
 | Task | File |
 |---|---|
-| Prices, setup fees, package volume bands, inclusions, fee notes, add-ons, transaction definition | `src/config/pricing.ts` |
+| Pricing copy, inclusions, add-ons, transaction definition (no fee figures) | `src/config/pricing.ts` |
 | Service sections and enquiry form service list | `src/config/services.ts` |
 | Contact details, location, social links, response time, navigation, SEO text | `src/config/site.ts` |
 | Google Business Profile link (TODO) | `social.googleBusinessProfile` in `src/config/site.ts` |
-| Brand colours and fonts | `@theme` block in `src/app/globals.css` |
+| Brand colours, silver page background and fonts | `@theme` block in `src/app/globals.css` |
 | Content Security Policy | `next.config.ts` |
 | Logo | `public/brand/decimerix-logo.webp` (original source kept in `assets/brand-source/`, not deployed) |
 
-### Changing a price
+### Prices
 
-Edit the `packages` array in `src/config/pricing.ts`. A monthly value of `null` shows "Custom quote". Package cards, the estimator, the GST page, metadata and enquiry emails all read from this file.
+Prices are not published on the website: every page says pricing is based on transaction volume and leads to a quote request. No fee figures are in the source, so none can leak into the page HTML or browser bundle. The earlier price list, package cards and estimator are in git history at commit `6a42055` if you decide to publish prices later.
 
 ## 3. Local development
 

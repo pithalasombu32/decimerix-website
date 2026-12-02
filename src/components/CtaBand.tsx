@@ -32,7 +32,7 @@ export function CtaBand({
               <p className="mt-4 max-w-xl text-lg text-white/80">{text}</p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <ButtonLink href="/pricing#estimator" size="lg" arrow>
+              <ButtonLink href="/contact" size="lg" arrow>
                 Get a Free Quote
               </ButtonLink>
               <ButtonLink href={whatsappHref()} variant="light" size="lg">

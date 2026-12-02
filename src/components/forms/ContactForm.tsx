@@ -4,26 +4,22 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { enquirySchema, fieldErrors } from "@/lib/enquiry-schema";
 import { enquiryServices } from "@/config/services";
-import { plans, volumeOptions } from "@/config/pricing";
 import { site } from "@/config/site";
 import { trackEnquiry } from "@/lib/analytics";
 import { Consent, FormAlert, Honeypot, SelectField, TextArea, TextField } from "./fields";
 import { focusFirstError, submitEnquiry } from "./submit";
 import { buttonClass } from "../ui";
 
-const volumeChoices = [...volumeOptions, { value: "unsure", label: "Not sure" }];
-
 const empty = { name: "", businessName: "", email: "", phone: "", service: "", volume: "", message: "" };
 type Field = keyof typeof empty;
 
 /**
  * Enquiry form used on /contact and /gst-filing.
- * Prefills from ?service=, ?volume= and ?plan= (set by package cards and the estimator).
+ * Prefills the service from ?service= (set by service and add-on links).
  */
 export function ContactForm({ defaultService = "", source = "contact" }: { defaultService?: string; source?: string }) {
   const params = useSearchParams();
   const [values, setValues] = useState({ ...empty, service: defaultService });
-  const [plan, setPlan] = useState("");
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -34,14 +30,7 @@ export function ContactForm({ defaultService = "", source = "contact" }: { defau
   useEffect(() => {
     startedAt.current = Date.now();
     const s = params.get("service");
-    const v = params.get("volume");
-    const p = params.get("plan");
-    setValues((cur) => ({
-      ...cur,
-      ...(s && enquiryServices.some((o) => o.value === s) ? { service: s } : {}),
-      ...(v && volumeChoices.some((o) => o.value === v) ? { volume: v } : {}),
-    }));
-    if (p && plans.some((o) => o.id === p)) setPlan(p);
+    if (s && enquiryServices.some((o) => o.value === s)) setValues((cur) => ({ ...cur, service: s }));
   }, [params]);
 
   const set = (k: Field) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -52,7 +41,7 @@ export function ContactForm({ defaultService = "", source = "contact" }: { defau
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus(null);
-    const payload = { ...values, plan, consent, company_website: honeypot, startedAt: startedAt.current };
+    const payload = { ...values, consent, company_website: honeypot, startedAt: startedAt.current };
     const parsed = enquirySchema.safeParse(payload);
     if (!parsed.success) {
       const errs = fieldErrors(parsed.error);
@@ -67,7 +56,6 @@ export function ContactForm({ defaultService = "", source = "contact" }: { defau
       setStatus({ kind: "success", message: res.message });
       trackEnquiry({ form: source, service: values.service, volume: values.volume || null });
       setValues({ ...empty, service: defaultService });
-      setPlan("");
       setConsent(false);
       setErrors({});
       startedAt.current = Date.now();
@@ -122,14 +110,16 @@ export function ContactForm({ defaultService = "", source = "contact" }: { defau
           onChange={set("service")}
           error={errors.service}
         />
-        <SelectField
+        <TextField
           id="volume"
-          label="Transactions a month"
-          placeholder="Select if known"
-          options={volumeChoices}
+          label="Approx. transactions a month"
+          inputMode="text"
+          placeholder="If known"
+          maxLength={40}
           value={values.volume}
           onChange={set("volume")}
           error={errors.volume}
+          hint="Helps us quote your monthly fee."
         />
       </div>
       <TextArea

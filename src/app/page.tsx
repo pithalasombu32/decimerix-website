@@ -3,15 +3,14 @@ import { HeroVisual } from "@/components/HeroVisual";
 import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/Icon";
 import { ButtonLink, CheckItem, SectionHeading } from "@/components/ui";
-import { PackageCards, ProcessSteps, ServicesGrid, WhyChoose } from "@/components/sections";
+import { ProcessSteps, ServicesGrid, WhyChoose } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
 import { site, software, whatsappHref } from "@/config/site";
-import { formatINR, lowestMonthly } from "@/config/pricing";
 
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Monthly Bookkeeping and GST Filing for Small Businesses",
-    description: `Monthly bookkeeping and GST filing for small businesses. Fully remote, based in Chennai, India. Fees from ${formatINR(lowestMonthly)} a month on Zoho Books, Tally or Xero.`,
+    description: "Monthly bookkeeping and GST filing for small businesses. Fully remote, based in Chennai, India. Fees based on transaction volume, on Zoho Books, Tally or Xero.",
     path: "/",
   }),
   title: { absolute: site.defaultTitle },
@@ -30,11 +29,11 @@ export default function HomePage() {
               Monthly bookkeeping and <span className="text-brand-600">GST filing</span> for small businesses.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
-              {site.workMode}, based in {site.location.city}, {site.location.country}. Published fees from{" "}
-              {formatINR(lowestMonthly)} a month.
+              {site.workMode}, based in {site.location.city}, {site.location.country}. Fees based on your monthly transaction
+              volume.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/pricing#estimator" size="lg" arrow>
+              <ButtonLink href="/pricing#quote" size="lg" arrow>
                 Get a Free Quote
               </ButtonLink>
               <ButtonLink href={whatsappHref()} variant="secondary" size="lg">
@@ -45,7 +44,7 @@ export default function HomePage() {
               <CheckItem>Books closed every month</CheckItem>
               <CheckItem>GSTR-1 and GSTR-3B filed on time</CheckItem>
               <CheckItem>Zoho Books, Tally or Xero</CheckItem>
-              <CheckItem>Prices published by volume</CheckItem>
+              <CheckItem>Fees based on transaction volume</CheckItem>
             </ul>
           </div>
           <HeroVisual />
@@ -74,20 +73,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Pricing overview */}
+          {/* Pricing overview */}
       <section className="border-y border-line bg-surface py-20">
-        <div className="container-page">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeading
-              eyebrow="Pricing"
-              title="Priced by monthly transactions."
-              intro="Monthly fees for bookkeeping alone, or with GST filing."
-            />
-            <ButtonLink href="/pricing" variant="secondary" arrow className="self-start lg:self-auto">
-              Full pricing
-            </ButtonLink>
+        <div className="container-page grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <SectionHeading
+            eyebrow="Pricing"
+            title="Pricing based on your transaction volume."
+            intro="Your monthly fee depends on how many transactions you have, and whether you need GST filing. Tell us your volume and we will send a quote."
+          />
+          <div data-reveal className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8">
+            <ul className="grid gap-3">
+              <CheckItem>Bookkeeping, or bookkeeping with GST filing</CheckItem>
+              <CheckItem>One-time setup for onboarding</CheckItem>
+              <CheckItem>TDS, reports and other work quoted separately</CheckItem>
+            </ul>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href="/pricing#quote" arrow>
+                Request a quote
+              </ButtonLink>
+              <ButtonLink href="/pricing" variant="secondary">
+                How pricing works
+              </ButtonLink>
+            </div>
           </div>
-          <PackageCards />
         </div>
       </section>
 

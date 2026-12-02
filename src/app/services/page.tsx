@@ -10,7 +10,7 @@ import { site } from "@/config/site";
 export const metadata: Metadata = pageMetadata({
   title: "Services: Bookkeeping, GST Filing, TDS and More",
   description:
-    "Monthly bookkeeping and GST filing packages for small businesses, plus TDS, GST registration, GSTR-9, ERP implementation and backlog clean-up on request. Zoho Books, Tally or Xero.",
+    "Monthly bookkeeping and GST filing for small businesses, plus TDS, GST registration, GSTR-9, ERP implementation and backlog clean-up on request. Zoho Books, Tally or Xero.",
   path: "/services",
 });
 
@@ -36,8 +36,8 @@ export default function ServicesPage() {
         title="Bookkeeping and GST, done monthly."
         intro="Pick a monthly package. Add TDS or one-off work when you need it."
       >
-        <ButtonLink href="/pricing" size="lg" arrow>
-          See prices
+        <ButtonLink href="/pricing#quote" size="lg" arrow>
+          Request a quote
         </ButtonLink>
       </PageHero>
 
