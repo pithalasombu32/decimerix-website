@@ -56,7 +56,7 @@ export default function HomePage() {
         <div className="container-page flex flex-col items-center gap-4 py-6 sm:flex-row sm:justify-between">
           <p className="text-sm font-semibold text-muted">Experts in</p>
           <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2">
-            {software.map((t) => (
+            {software.map((name) => name.replace("Zoho Books", "Zoho")).map((t) => (
               <li key={t} className="font-display text-base font-bold text-navy-800/70">
                 {t}
               </li>
