@@ -80,7 +80,7 @@ export default function ServicesPage() {
         ))}
       </div>
 
-      <section className="border-y border-line bg-surface py-16">
+      <section className="border-y border-line bg-surface py-16 sm:py-20">
         <div className="container-page grid gap-8 lg:grid-cols-2 lg:items-center">
           <SectionHeading eyebrow="Software" title="Your books, your account." />
           <div data-reveal>
@@ -95,12 +95,7 @@ export default function ServicesPage() {
               We work in your own account, so the data stays yours.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="py-10">
-        <div className="container-page">
-          <p className="rounded-xl border border-line bg-surface p-5 text-sm leading-relaxed text-muted">
+          <p className="rounded-xl border border-line bg-white p-5 text-sm leading-relaxed text-muted lg:col-span-2">
             We prepare returns and file them with access you authorise. Notice support covers documents, reconciliations and
             draft replies. Representation before tax authorities and statutory audit are handled by your appointed advisers.
           </p>

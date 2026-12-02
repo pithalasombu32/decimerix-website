@@ -23,15 +23,15 @@ export function HeroVisual() {
           </span>
         </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-3">
+        <div className="mt-6 grid grid-cols-3 gap-2 min-[400px]:gap-3">
           {[
             { k: "Bank", v: "Reconciled" },
             { k: "GST returns", v: "Filed" },
             { k: "Books", v: "Closed" },
           ].map((m) => (
-            <div key={m.k} className="rounded-xl border border-line bg-surface px-3 py-3">
+            <div key={m.k} className="@container min-w-0 rounded-xl border border-line bg-surface px-2 py-3 min-[400px]:px-2.5 sm:px-3">
               <p className="text-[0.7rem] font-medium text-muted">{m.k}</p>
-              <p className="mt-1 font-display text-base font-bold text-navy-800 sm:text-lg">{m.v}</p>
+              <p className="mt-1 truncate font-display text-[clamp(0.6rem,15.5cqi,1.125rem)] font-bold text-navy-800">{m.v}</p>
             </div>
           ))}
         </div>

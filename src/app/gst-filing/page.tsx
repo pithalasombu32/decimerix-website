@@ -49,7 +49,7 @@ export default function GstFilingPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-page grid gap-6 md:grid-cols-2">
           <div data-reveal className="rounded-2xl border border-brand-400/50 bg-white p-6 shadow-card sm:p-8">
             <h2 className="text-2xl font-bold">GST filing</h2>
@@ -71,7 +71,7 @@ export default function GstFilingPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-surface py-16">
+      <section className="border-y border-line bg-surface py-16 sm:py-20">
         <div className="container-page grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
           <SectionHeading
             eyebrow="Pricing"
@@ -86,7 +86,7 @@ export default function GstFilingPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.5fr]">
           <div>
             <SectionHeading eyebrow="Questions" title="GST filing FAQs." />

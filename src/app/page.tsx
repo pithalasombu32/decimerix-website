@@ -54,9 +54,9 @@ export default function HomePage() {
       {/* Software strip */}
       <section aria-label="Software we work with" className="border-y border-line bg-surface">
         <div className="container-page flex flex-col items-center gap-4 py-6 sm:flex-row sm:justify-between">
-          <p className="text-sm font-semibold text-muted">Books kept in</p>
+          <p className="text-sm font-semibold text-muted">Experts in</p>
           <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2">
-            {[...software, "Excel"].map((t) => (
+            {software.map((t) => (
               <li key={t} className="font-display text-base font-bold text-navy-800/70">
                 {t}
               </li>
@@ -66,7 +66,7 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section className="py-20">
+      <section className="py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading eyebrow="Services" title="What we do." intro="Monthly packages, with add-ons when you need them." />
           <ServicesGrid />
@@ -74,7 +74,7 @@ export default function HomePage() {
       </section>
 
           {/* Pricing overview */}
-      <section className="border-y border-line bg-surface py-20">
+      <section className="border-y border-line bg-surface py-16 sm:py-20">
         <div className="container-page grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
           <SectionHeading
             eyebrow="Pricing"
@@ -100,7 +100,7 @@ export default function HomePage() {
       </section>
 
       {/* Why */}
-      <section className="py-20">
+      <section className="py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading eyebrow="Why Decimerix" title="Simple, reliable, remote." />
           <WhyChoose />
@@ -108,7 +108,7 @@ export default function HomePage() {
       </section>
 
       {/* How it works */}
-      <section className="border-t border-line bg-surface py-20">
+      <section className="border-t border-line bg-surface py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading align="center" eyebrow="How it works" title="Five steps to clean books." />
           <ProcessSteps />

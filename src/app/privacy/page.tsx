@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         title="Privacy Policy"
         intro={`This policy explains how ${site.name} handles personal data submitted through ${site.url.replace("https://", "")}.`}
       />
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-page">
           <article className="mx-auto max-w-3xl space-y-8 text-[1.0625rem] leading-relaxed [&_h2]:text-2xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6">
             <p className="text-sm text-muted">Last updated: {lastUpdated}</p>

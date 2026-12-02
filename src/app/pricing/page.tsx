@@ -48,7 +48,7 @@ export default function PricingPage() {
       </PageHero>
 
       {/* How fees are set */}
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading eyebrow="How it works" title="How we set your fee." />
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -66,7 +66,7 @@ export default function PricingPage() {
       </section>
 
       {/* What is included */}
-      <section className="border-y border-line bg-surface py-16">
+      <section className="border-y border-line bg-surface py-16 sm:py-20">
         <div className="container-page grid gap-6 md:grid-cols-2">
           <div data-reveal className="rounded-2xl border border-line bg-white p-6 sm:p-8">
             <h2 className="text-2xl font-bold">Bookkeeping includes</h2>
@@ -93,7 +93,7 @@ export default function PricingPage() {
       </section>
 
       {/* Add-ons and additional services */}
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading eyebrow="Add-ons" title="Separate add-ons." intro="Not included in the monthly fee. Quoted for your business." />
           <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -128,7 +128,7 @@ export default function PricingPage() {
       </section>
 
       {/* Transactions */}
-      <section id="transactions" className="scroll-mt-24 border-y border-line bg-surface py-16">
+      <section id="transactions" className="scroll-mt-24 border-y border-line bg-surface py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading eyebrow="Definitions" title="What counts as a transaction?" intro={transactionDefinition} />
           <div data-reveal className="mt-8 rounded-2xl border border-line bg-white p-6 sm:p-8">
@@ -143,7 +143,7 @@ export default function PricingPage() {
       </section>
 
       {/* FAQs */}
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <SectionHeading eyebrow="Questions" title="Pricing questions." />
           <div className="divide-y divide-line rounded-2xl border border-line bg-white" data-reveal>
@@ -165,7 +165,7 @@ export default function PricingPage() {
       </section>
 
       {/* Quote request */}
-      <section id="quote" className="scroll-mt-20 border-t border-line bg-surface py-16">
+      <section id="quote" className="scroll-mt-20 border-t border-line bg-surface py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.5fr]">
           <div>
             <SectionHeading eyebrow="Get a quote" title="Request your quote." intro={quoteNote} />

@@ -21,7 +21,7 @@ export default function TermsPage() {
         title="Terms of Service"
         intro={`The basic terms on which ${site.name} provides accounting support. Your engagement letter sets out the specifics.`}
       />
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-page">
           <article className="mx-auto max-w-3xl space-y-8 text-[1.0625rem] leading-relaxed [&_h2]:text-2xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6">
             <p className="text-sm text-muted">Last updated: {lastUpdated}</p>
@@ -41,8 +41,7 @@ export default function TermsPage() {
             <section>
               <h2>2. Fees</h2>
               <p className="mt-3">
-                Fees and payment terms are as agreed in your engagement letter. Prices on this website are indicative until
-                confirmed there. There is no annual prepayment discount.
+                Fees and payment terms are as agreed in your engagement letter. There is no annual prepayment discount.
               </p>
             </section>
 

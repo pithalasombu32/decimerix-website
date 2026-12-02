@@ -9,6 +9,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { RevealObserver } from "@/components/Reveal";
+import { CurrencyWatermark } from "@/components/CurrencyWatermark";
 import { JsonLd, organisationJsonLd } from "@/lib/seo";
 import { analyticsIds } from "@/lib/analytics-ids";
 
@@ -48,8 +49,9 @@ const { gaId, metaPixelId } = analyticsIds;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN">
-      <body className="min-h-dvh">
+      <body className="relative isolate min-h-dvh">
         <JsonLd data={organisationJsonLd()} />
+        <CurrencyWatermark />
         <Header />
         <main id="main">{children}</main>
         <Footer />

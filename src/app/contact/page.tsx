@@ -29,7 +29,7 @@ export default function ContactPage() {
         intro={`We reply ${site.responseTime}. ${site.workMode}, based in ${site.location.city}.`}
       />
 
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
           <div>
             <h2 className="text-2xl font-bold">{site.name}</h2>

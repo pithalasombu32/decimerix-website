@@ -35,7 +35,8 @@
   --color-muted: #5b6b80;
   /* Subtle silver page background; cards and inputs stay white for contrast. */
   --color-line: #dce2e9;
-  --color-surface: #e9edf2;
+  /* Slightly translucent so the currency watermark shows through alternate sections. */
+  --color-surface: rgb(226 231 238 / 0.72);
   --color-paper: #f3f5f8;
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -131,6 +132,9 @@
     background-size: 44px 44px;
   }
 }
+
+/* Currency watermark: tone-on-tone with the silver background. */
+.watermark { color: rgb(16 44 84 / 0.045); }
 
 /* Scroll reveal, progressively enhanced by <Reveal>. Content stays visible without JS. */
 .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }

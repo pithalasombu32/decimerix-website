@@ -27,7 +27,7 @@ export default function AboutPage() {
         </ButtonLink>
       </PageHero>
 
-      <section className="py-20">
+      <section className="py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
           <SectionHeading eyebrow="What we do" title="Accurate books, every month." />
           <div data-reveal className="space-y-5 text-lg leading-relaxed">
@@ -46,7 +46,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-surface py-20">
+      <section className="border-y border-line bg-surface py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading align="center" eyebrow="Our values" title="How we work." />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
@@ -55,9 +55,9 @@ export default function AboutPage() {
                 key={v.title}
                 data-reveal
                 style={{ transitionDelay: `${i * 60}ms` }}
-                className="rounded-2xl border border-line bg-white p-6 text-center shadow-card"
+                className="rounded-2xl border border-line bg-white p-6 shadow-card md:text-center"
               >
-                <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy-800 text-white">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy-800 text-white md:mx-auto">
                   <Icon name={v.icon} className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 text-lg font-bold">{v.title}</h3>
@@ -68,7 +68,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-16 sm:py-20">
         <div className="container-page grid items-center gap-10 lg:grid-cols-2">
           <SectionHeading eyebrow="Who we work with" title="Small businesses across India." />
           <ul data-reveal className="grid gap-3 text-lg sm:grid-cols-2">
