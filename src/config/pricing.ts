@@ -115,7 +115,7 @@ export const addOns: AddOn[] = [
     pricing: "Quoted on volume: deductees, challans and returns per quarter.",
     includes: [
       "TDS computation",
-      "Challan 281 support (you pay the tax)",
+      "Challan 281 support",
       "Quarterly 24Q and 26Q returns",
       "Form 16 and Form 16A",
     ],
