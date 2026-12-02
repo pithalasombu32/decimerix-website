@@ -95,15 +95,7 @@ export const gstIncludes = [
   "GST payment computation",
 ];
 
-/* ───────────── Fee notes ───────────── */
-
-export const feeNotes = [
-  "Fees are monthly professional fees: the amount you pay today.",
-  "Decimerix is not GST registered, so no GST is added. If registration becomes required (service turnover over ₹20 lakh in a financial year), GST will apply on top of the fee and you will be told in advance.",
-  "Fully remote. Books are kept in Zoho Books, Tally or Xero. You pay the software licence to the vendor.",
-  "You pay GST, TDS and other tax deposits at actuals.",
-  "No annual prepayment discount.",
-];
+/* ───────────── Setup and backlog ───────────── */
 
 export const setupNote =
   "The one-time setup fee covers standard onboarding: chart of accounts, opening balances and basic configuration. A fuller or messy migration is quoted as ERP implementation.";
@@ -113,17 +105,32 @@ export const backlogNote =
 
 /* ───────────── Add-ons and additional services ───────────── */
 
-export const tdsAddOn = {
-  title: "TDS add-on",
-  pricing: "Quoted on volume: deductees, challans and returns per quarter.",
-  note: "Not included in any package.",
-  includes: [
-    "TDS computation",
-    "Challan 281 support (you pay the tax)",
-    "Quarterly 24Q and 26Q returns",
-    "Form 16 and Form 16A",
-  ],
-};
+export type AddOn = { id: string; title: string; pricing: string; includes: string[]; enquiry: string };
+
+/** Separate add-ons. Not included in any package; no published price. */
+export const addOns: AddOn[] = [
+  {
+    id: "tds",
+    title: "TDS",
+    pricing: "Quoted on volume: deductees, challans and returns per quarter.",
+    includes: [
+      "TDS computation",
+      "Challan 281 support (you pay the tax)",
+      "Quarterly 24Q and 26Q returns",
+      "Form 16 and Form 16A",
+    ],
+    enquiry: "tds",
+  },
+  {
+    id: "mis",
+    title: "Custom reports and MIS dashboards",
+    pricing: "Quoted on scope and frequency.",
+    includes: ["Customised reports in your format", "MIS dashboards"],
+    enquiry: "mis",
+  },
+];
+
+export const tdsAddOn = addOns[0];
 
 export const additionalServices = [
   { title: "GST registration", text: "New registration, amendments and cancellation." },
@@ -154,14 +161,6 @@ export const countedOnce = [
   "Payment",
   "Bank or cash entry that needs recording, including bank fees, interest and charges",
   "Journal, including payroll journals",
+  "Inventory voucher",
   "Contra or transfer between your own accounts, counted once, not once per account",
-];
-
-export const notCounted = [
-  "Opening balances set during setup",
-  "Auto-generated system entries, such as tax lines on an invoice already counted, or automatic rounding",
-  "A bank-feed match that only clears a receipt or payment already counted",
-  "Quotes, purchase orders, proformas, delivery challans and other non-ledger documents",
-  "Duplicate imports",
-  "Statement opening or closing balance rows and summary totals",
 ];

@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
-import { Icon } from "@/components/Icon";
 import { ButtonLink, CheckItem, PageHero, SectionHeading } from "@/components/ui";
 import { PackageCards } from "@/components/sections";
 import { PriceEstimator } from "@/components/forms/PriceEstimator";
 import {
+  addOns,
   additionalServices,
   backlogNote,
   bookkeepingIncludes,
   countedOnce,
-  feeNotes,
   formatINR,
   gstIncludes,
   lowestMonthly,
-  notCounted,
   setupNote,
   tdsAddOn,
   transactionDefinition,
@@ -22,7 +20,7 @@ import { JsonLd, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing: Monthly Bookkeeping and GST Filing Packages",
-  description: `Published monthly fees for bookkeeping and GST filing, from ${formatINR(lowestMonthly)} a month, set by transaction volume. One-time setup fee. TDS and other services on request.`,
+  description: `Published monthly fees for bookkeeping and GST filing, from ${formatINR(lowestMonthly)} a month, set by transaction volume. One-time setup fee. TDS, custom reports and other services on request.`,
   path: "/pricing",
 });
 
@@ -56,11 +54,6 @@ export default function PricingPage() {
         <div className="container-page">
           <SectionHeading eyebrow="Packages" title="Three packages by volume." />
           <PackageCards />
-          <ul className="mt-8 grid gap-2.5 text-[0.9375rem] md:grid-cols-2">
-            {feeNotes.map((n) => (
-              <CheckItem key={n}>{n}</CheckItem>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -91,28 +84,30 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* TDS and additional services */}
+      {/* Add-ons and additional services */}
       <section className="py-16">
-        <div className="container-page grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-          <div data-reveal className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8">
-            <p className="eyebrow">Add-on</p>
-            <h2 className="mt-2 text-2xl font-bold">{tdsAddOn.title}</h2>
-            <p className="mt-2 text-[0.9375rem]">
-              {tdsAddOn.note} {tdsAddOn.pricing}
-            </p>
-            <ul className="mt-5 grid gap-3">
-              {tdsAddOn.includes.map((i) => (
-                <CheckItem key={i}>{i}</CheckItem>
-              ))}
-            </ul>
-            <ButtonLink href="/contact?service=tds" variant="secondary" className="mt-6">
-              Ask about TDS
-            </ButtonLink>
+        <div className="container-page">
+          <SectionHeading eyebrow="Add-ons" title="Separate add-ons." intro="Not included in any package. Quoted for your business." />
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {addOns.map((a) => (
+              <div key={a.id} id={`addon-${a.id}`} data-reveal className="flex flex-col rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8">
+                <h3 className="text-2xl font-bold">{a.title}</h3>
+                <p className="mt-2 text-[0.9375rem]">{a.pricing}</p>
+                <ul className="mt-5 grid flex-1 content-start gap-3">
+                  {a.includes.map((i) => (
+                    <CheckItem key={i}>{i}</CheckItem>
+                  ))}
+                </ul>
+                <ButtonLink href={`/contact?service=${a.enquiry}`} variant="secondary" className="mt-6 self-start">
+                  Ask for a quote
+                </ButtonLink>
+              </div>
+            ))}
           </div>
-          <div data-reveal className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+          <div data-reveal className="mt-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
             <p className="eyebrow">Priced on request</p>
             <h2 className="mt-2 text-2xl font-bold">Additional services</h2>
-            <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+            <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {additionalServices.map((s) => (
                 <div key={s.title}>
                   <dt className="font-bold text-navy-800">{s.title}</dt>
@@ -128,28 +123,13 @@ export default function PricingPage() {
       <section id="transactions" className="scroll-mt-24 border-y border-line bg-surface py-16">
         <div className="container-page">
           <SectionHeading eyebrow="Definitions" title="What counts as a transaction?" intro={transactionDefinition} />
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div data-reveal className="rounded-2xl border border-line bg-white p-6">
-              <h3 className="text-lg font-bold">Counted once each</h3>
-              <ul className="mt-4 grid gap-2.5 text-[0.9375rem]">
-                {countedOnce.map((i) => (
-                  <CheckItem key={i}>{i}</CheckItem>
-                ))}
-              </ul>
-            </div>
-            <div data-reveal className="rounded-2xl border border-line bg-white p-6">
-              <h3 className="text-lg font-bold">Not counted</h3>
-              <ul className="mt-4 grid gap-2.5 text-[0.9375rem]">
-                {notCounted.map((i) => (
-                  <li key={i} className="flex gap-3">
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-line text-muted">
-                      <Icon name="close" className="h-3 w-3" />
-                    </span>
-                    <span>{i}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div data-reveal className="mt-8 rounded-2xl border border-line bg-white p-6 sm:p-8">
+            <h3 className="text-lg font-bold">Counted once each</h3>
+            <ul className="mt-4 grid gap-x-8 gap-y-2.5 text-[0.9375rem] md:grid-cols-2">
+              {countedOnce.map((i) => (
+                <CheckItem key={i}>{i}</CheckItem>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

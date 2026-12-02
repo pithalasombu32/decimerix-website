@@ -48,9 +48,13 @@ export function PriceEstimator() {
           </div>
         </fieldset>
         <p className="text-sm text-muted">
-          Need TDS or another service? These are quoted separately.{" "}
+          Need TDS, custom reports or another service? These are quoted separately.{" "}
           <Link href="/contact?service=tds" className="font-semibold text-brand-600 underline underline-offset-2">
-            Ask about TDS
+            TDS
+          </Link>
+          ,{" "}
+          <Link href="/contact?service=mis" className="font-semibold text-brand-600 underline underline-offset-2">
+            custom reports and MIS
           </Link>{" "}
           or{" "}
           <Link href="/contact?service=other" className="font-semibold text-brand-600 underline underline-offset-2">
