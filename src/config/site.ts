@@ -24,8 +24,9 @@ export const site = {
   },
   social: {
     facebook: "https://www.facebook.com/profile.php?id=61596846190841",
-    // TODO: add the Google Business Profile URL here once verification completes. Do not guess it.
-    googleBusinessProfile: "",
+    linkedin: "https://www.linkedin.com/company/decimerix/",
+    /** Google Business Profile share link (verified profile). */
+    googleBusinessProfile: "https://share.google/gdTr8fY2RL6YGWVUq",
   },
   /** Response commitment shown on the site. Confirm or edit before launch. */
   responseTime: "within one business day",
@@ -47,7 +48,7 @@ export const site = {
 } as const;
 
 /** Public profile URLs used for schema.org sameAs. Empty entries are skipped. */
-export const profiles: string[] = [site.social.facebook, site.social.googleBusinessProfile].filter(Boolean);
+export const profiles: string[] = [site.social.facebook, site.social.linkedin, site.social.googleBusinessProfile].filter(Boolean);
 
 export const whatsappHref = (message: string = site.contact.whatsappMessage) =>
   `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;

@@ -4,7 +4,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/Icon";
 import { ButtonLink, CheckItem, SectionHeading } from "@/components/ui";
 import { ProcessSteps, ServicesGrid, WhyChoose } from "@/components/sections";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
 import { site, software, whatsappHref } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_20%,black,transparent_65%)]" />
