@@ -1,6 +1,6 @@
 import type { IconName } from "@/config/services";
 
-export type ExtraIcon = "whatsapp" | "phone" | "mail" | "arrow" | "menu" | "close" | "lock" | "eye" | "refresh" | "doc" | "users";
+export type ExtraIcon = "whatsapp" | "phone" | "mail" | "arrow" | "menu" | "close" | "lock" | "eye" | "refresh" | "doc" | "users" | "facebook";
 
 const paths: Record<IconName | ExtraIcon, React.ReactNode> = {
   ledger: (
@@ -123,11 +123,19 @@ const paths: Record<IconName | ExtraIcon, React.ReactNode> = {
     </>
   ),
   whatsapp: null,
+  facebook: null,
 };
 
 export type AnyIcon = IconName | ExtraIcon;
 
 export function Icon({ name, className = "h-5 w-5" }: { name: AnyIcon; className?: string }) {
+  if (name === "facebook") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4a20 20 0 0 0-2.2-.1c-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9Z" />
+      </svg>
+    );
+  }
   if (name === "whatsapp") {
     return (
       <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">

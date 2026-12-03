@@ -3,8 +3,8 @@ import { Icon } from "./Icon";
 import { ButtonLink } from "./ui";
 
 export function CtaBand({
-  title = "Let our team manage your accounts while you grow your business.",
-  text = `Share your requirements and we will recommend the right scope and send you an indicative quote ${site.responseTime}.`,
+  title = "Hand over your books. Keep your focus on the business.",
+  text = `Tell us your volume and software. We reply ${site.responseTime}.`,
 }: {
   title?: string;
   text?: string;
@@ -32,7 +32,7 @@ export function CtaBand({
               <p className="mt-4 max-w-xl text-lg text-white/80">{text}</p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <ButtonLink href="/pricing#calculator" size="lg" arrow>
+              <ButtonLink href="/contact" size="lg" arrow>
                 Get a Free Quote
               </ButtonLink>
               <ButtonLink href={whatsappHref()} variant="light" size="lg">

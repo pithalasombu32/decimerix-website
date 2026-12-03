@@ -2,19 +2,24 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { contactSchema, fieldErrors } from "@/lib/enquiry-schema";
-import { serviceOptions } from "@/config/services";
+import { enquirySchema, fieldErrors } from "@/lib/enquiry-schema";
+import { enquiryServices } from "@/config/services";
 import { site } from "@/config/site";
-import { track } from "@/lib/analytics";
+import { trackEnquiry } from "@/lib/analytics";
 import { Consent, FormAlert, Honeypot, SelectField, TextArea, TextField } from "./fields";
 import { focusFirstError, submitEnquiry } from "./submit";
 import { buttonClass } from "../ui";
 
-const empty = { name: "", businessName: "", email: "", phone: "", service: "", message: "" };
+const empty = { name: "", businessName: "", email: "", phone: "", service: "", volume: "", message: "" };
+type Field = keyof typeof empty;
 
-export function ContactForm() {
+/**
+ * Enquiry form used on /contact and /gst-filing.
+ * Prefills the service from ?service= (set by service and add-on links).
+ */
+export function ContactForm({ defaultService = "", source = "contact" }: { defaultService?: string; source?: string }) {
   const params = useSearchParams();
-  const [values, setValues] = useState(empty);
+  const [values, setValues] = useState({ ...empty, service: defaultService });
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -25,10 +30,10 @@ export function ContactForm() {
   useEffect(() => {
     startedAt.current = Date.now();
     const s = params.get("service");
-    if (s && serviceOptions.some((o) => o.value === s)) setValues((v) => ({ ...v, service: s }));
+    if (s && enquiryServices.some((o) => o.value === s)) setValues((cur) => ({ ...cur, service: s }));
   }, [params]);
 
-  const set = (k: keyof typeof empty) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const set = (k: Field) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
     if (errors[k]) setErrors(({ [k]: _removed, ...rest }) => rest);
   };
@@ -36,8 +41,8 @@ export function ContactForm() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus(null);
-    const payload = { type: "contact" as const, ...values, consent, company_website: honeypot, startedAt: startedAt.current };
-    const parsed = contactSchema.safeParse(payload);
+    const payload = { ...values, consent, company_website: honeypot, startedAt: startedAt.current };
+    const parsed = enquirySchema.safeParse(payload);
     if (!parsed.success) {
       const errs = fieldErrors(parsed.error);
       setErrors(errs);
@@ -49,10 +54,11 @@ export function ContactForm() {
     setSubmitting(false);
     if (res.ok) {
       setStatus({ kind: "success", message: res.message });
-      setValues(empty);
+      trackEnquiry({ form: source, service: values.service, volume: values.volume || null });
+      setValues({ ...empty, service: defaultService });
       setConsent(false);
       setErrors({});
-      track("enquiry_submitted", { form: "contact", service: values.service });
+      startedAt.current = Date.now();
     } else {
       setErrors(res.errors ?? {});
       setStatus({ kind: "error", message: res.message });
@@ -61,7 +67,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative grid gap-5" aria-label="Contact enquiry form">
+    <form onSubmit={onSubmit} noValidate className="relative grid gap-5" aria-label="Enquiry form">
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField id="name" label="Your name" autoComplete="name" required value={values.name} onChange={set("name")} error={errors.name} />
         <TextField
@@ -85,7 +91,7 @@ export function ContactForm() {
         />
         <TextField
           id="phone"
-          label="Phone or WhatsApp number"
+          label="Phone or WhatsApp"
           type="tel"
           inputMode="tel"
           autoComplete="tel"
@@ -95,28 +101,45 @@ export function ContactForm() {
           onChange={set("phone")}
           error={errors.phone}
         />
+        <SelectField
+          id="service"
+          label="Service"
+          required
+          options={enquiryServices}
+          value={values.service}
+          onChange={set("service")}
+          error={errors.service}
+        />
+        <TextField
+          id="volume"
+          label="Approx. transactions a month"
+          inputMode="text"
+          placeholder="If known"
+          maxLength={40}
+          value={values.volume}
+          onChange={set("volume")}
+          error={errors.volume}
+          hint="Helps us quote your monthly fee."
+        />
       </div>
-      <SelectField
-        id="service"
-        label="Service required"
-        required
-        options={serviceOptions}
-        value={values.service}
-        onChange={set("service")}
-        error={errors.service}
-      />
       <TextArea
         id="message"
-        label="Describe your accounting requirements"
+        label="What do you need?"
         required
-        placeholder="For example: we are a private limited company with about 200 transactions a month on Zoho Books and need monthly bookkeeping and GST support."
+        placeholder="For example: private limited company on Zoho Books, about 150 transactions a month, need bookkeeping and GST filing."
         value={values.message}
         onChange={set("message")}
         error={errors.message}
         maxLength={2000}
-        hint="Mention your business type, approximate monthly transactions and software, if known."
       />
-      <Consent checked={consent} onChange={(v) => { setConsent(v); if (errors.consent) setErrors(({ consent: _c, ...r }) => r); }} error={errors.consent} />
+      <Consent
+        checked={consent}
+        onChange={(v) => {
+          setConsent(v);
+          if (errors.consent) setErrors(({ consent: _c, ...r }) => r);
+        }}
+        error={errors.consent}
+      />
       <Honeypot value={honeypot} onChange={setHoneypot} />
 
       {status && (

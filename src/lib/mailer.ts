@@ -1,7 +1,6 @@
 import "server-only";
 import { site } from "@/config/site";
-import { serviceOptions } from "@/config/services";
-import { engagementCategory, tierForBand, volumeBands } from "@/config/pricing";
+import { serviceLabel } from "@/config/services";
 import type { EnquiryInput } from "./enquiry-schema";
 
 const esc = (v: unknown) =>
@@ -12,64 +11,22 @@ const esc = (v: unknown) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-const serviceLabel = (id: string) => serviceOptions.find((s) => s.value === id)?.label ?? id;
-
 export type EnquirySummary = { subject: string; rows: [string, string][]; replyTo: string; name: string };
 
-export const summarise = (data: EnquiryInput): EnquirySummary => {
-  if (data.type === "contact") {
-    return {
-      subject: `Website enquiry: ${serviceLabel(data.service)} from ${data.name}`,
-      replyTo: data.email,
-      name: data.name,
-      rows: [
-        ["Enquiry type", "Contact form"],
-        ["Name", data.name],
-        ["Business name", data.businessName || "Not provided"],
-        ["Email", data.email],
-        ["Phone", data.phone],
-        ["Service", serviceLabel(data.service)],
-        ["Requirement", data.message],
-      ],
-    };
-  }
-  const tier = tierForBand(data.volume);
-  const category = engagementCategory({
-    bankAccounts: data.bankAccounts,
-    gstRegistrations: data.gstRegistrations,
-    branches: data.branches,
-    inventory: data.inventory,
-    payroll: data.payroll,
-    services: data.services,
-    reportingFrequency: data.reportingFrequency,
-  });
-  const band = volumeBands.find((b) => b.value === data.volume)?.label ?? data.volume;
-  return {
-    subject: `Quote request: ${data.businessName} (${tier.name} tier, ${category.label})`,
-    replyTo: data.email,
-    name: data.name,
-    rows: [
-      ["Enquiry type", "Pricing calculator quote request"],
-      ["Business name", data.businessName],
-      ["Contact person", data.name],
-      ["Email", data.email],
-      ["Phone", data.phone],
-      ["Business type", data.businessType],
-      ["Monthly transactions", band],
-      ["Indicative tier", tier.name],
-      ["Engagement category", `${category.label} (complexity score ${category.score})`],
-      ["Bank accounts", String(data.bankAccounts)],
-      ["GST registrations", String(data.gstRegistrations)],
-      ["Branches or locations", String(data.branches)],
-      ["Accounting software", data.software],
-      ["Inventory accounting", data.inventory ? "Required" : "Not required"],
-      ["Payroll support", data.payroll ? "Required" : "Not required"],
-      ["Reporting", data.reportingFrequency],
-      ["Services selected", data.services.map(serviceLabel).join(", ")],
-      ["Additional requirements", data.notes || "None"],
-    ],
-  };
-};
+export const summarise = (data: EnquiryInput): EnquirySummary => ({
+  subject: `Website enquiry: ${serviceLabel(data.service)} from ${data.name}`,
+  replyTo: data.email,
+  name: data.name,
+  rows: [
+    ["Name", data.name],
+    ["Business name", data.businessName || "Not provided"],
+    ["Email", data.email],
+    ["Phone", data.phone],
+    ["Service", serviceLabel(data.service)],
+    ["Approx. transactions a month", data.volume || "Not provided"],
+    ["Requirement", data.message],
+  ],
+});
 
 const toHtml = (s: EnquirySummary) => `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#102c54">
 <h2 style="margin:0 0 12px">${esc(s.subject)}</h2>
@@ -88,10 +45,9 @@ const toText = (s: EnquirySummary) => `${s.subject}\n\n${s.rows.map(([k, v]) => 
 
 const confirmationHtml = (s: EnquirySummary) => `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#102c54;line-height:1.6">
 <p>Dear ${esc(s.name)},</p>
-<p>Thank you for contacting ${esc(site.name)}. We have received your enquiry and a member of our team will respond ${esc(site.responseTime)}.</p>
-<p>If your requirement is urgent, you can reach us on WhatsApp or by phone at ${esc(site.contact.phoneDisplay)}.</p>
-<p>Regards,<br/>${esc(site.name)}<br/>${esc(site.tagline)}</p>
-<p style="font-size:12px;color:#5b6b80">Any fee indicated on our website is indicative. The final monthly fee is confirmed after we review your transaction volume and scope.</p>
+<p>Thank you for contacting ${esc(site.name)}. We have received your enquiry and will respond ${esc(site.responseTime)}.</p>
+<p>If it is urgent, reach us on WhatsApp or by phone at ${esc(site.contact.phoneDisplay)}.</p>
+<p>Regards,<br/>${esc(site.name)}</p>
 </body></html>`;
 
 export type DeliveryResult = { delivered: boolean; channel: string; error?: string };
@@ -167,4 +123,3 @@ export async function deliverEnquiry(data: EnquiryInput): Promise<DeliveryResult
   }
   return { delivered: false, channel: "failed", error: errors.join("; ") };
 }
-

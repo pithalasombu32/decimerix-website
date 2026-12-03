@@ -3,7 +3,7 @@ import { Icon } from "./Icon";
 /**
  * Hero illustration: a stylised monthly close dashboard built from brand colours.
  * Pure SVG and HTML, so it loads instantly and stays sharp on every screen.
- * Figures are illustrative placeholders only and are labelled as such.
+ * Contains no figures: status labels and an unlabelled chart only.
  */
 export function HeroVisual() {
   const bars = [38, 52, 46, 61, 58, 72, 68, 84];
@@ -23,15 +23,15 @@ export function HeroVisual() {
           </span>
         </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-3">
+        <div className="mt-6 grid grid-cols-3 gap-2 min-[400px]:gap-3">
           {[
-            { k: "Revenue", v: "▲ 12%" },
-            { k: "Gross margin", v: "41%" },
-            { k: "Cash runway", v: "9 mo" },
+            { k: "Bank", v: "Reconciled" },
+            { k: "GST returns", v: "Filed" },
+            { k: "Books", v: "Closed" },
           ].map((m) => (
-            <div key={m.k} className="rounded-xl border border-line bg-surface px-3 py-3">
+            <div key={m.k} className="@container min-w-0 rounded-xl border border-line bg-surface px-2 py-3 min-[400px]:px-2.5 sm:px-3">
               <p className="text-[0.7rem] font-medium text-muted">{m.k}</p>
-              <p className="mt-1 font-display text-base font-bold text-navy-800 sm:text-lg">{m.v}</p>
+              <p className="mt-1 truncate font-display text-[clamp(0.6rem,15.5cqi,1.125rem)] font-bold text-navy-800">{m.v}</p>
             </div>
           ))}
         </div>
@@ -52,7 +52,6 @@ export function HeroVisual() {
             <span>Nov</span>
           </div>
         </div>
-        <p className="mt-4 text-[0.65rem] text-muted">Illustrative figures</p>
       </div>
 
       {/* Floating reconciliation card */}

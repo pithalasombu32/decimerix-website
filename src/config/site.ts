@@ -12,38 +12,42 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.decimerix.com").replace(/\/$/, ""),
   locale: "en_IN",
   country: "India",
+  /** City only. No street address is published. */
+  location: { city: "Chennai", region: "Tamil Nadu", country: "India", countryCode: "IN" },
+  workMode: "Fully remote",
   contact: {
     email: "info@decimerix.com",
     phoneDisplay: "+91 76039 88816",
     phoneHref: `tel:+${phoneDigits}`,
     whatsappNumber: phoneDigits,
-    whatsappMessage:
-      "Hello Decimerix team, I would like to discuss accounting support for my business.",
+    whatsappMessage: "Hello Decimerix team, I would like to discuss accounting support for my business.",
   },
-  /**
-   * Public profile URLs used for SEO (schema.org sameAs).
-   * Add the Google Business Profile link here once verification completes,
-   * plus LinkedIn or other official profiles.
-   */
-  profiles: [] as string[],
+  social: {
+    facebook: "https://www.facebook.com/profile.php?id=61596846190841",
+    // TODO: add the Google Business Profile URL here once verification completes. Do not guess it.
+    googleBusinessProfile: "",
+  },
   /** Response commitment shown on the site. Confirm or edit before launch. */
   responseTime: "within one business day",
-  defaultTitle: "Bookkeeping, Accounting and GST Services for Startups and SMEs | Decimerix Finalutions",
+  defaultTitle: "Monthly Bookkeeping and GST Filing for Small Businesses | Decimerix Finalutions",
   defaultDescription:
-    "Outsourced bookkeeping, monthly accounting, GST reconciliation and filing support, TDS compliance and MIS reporting for startups and SMEs across India. Tally Prime and Zoho Books specialists.",
+    "Monthly bookkeeping and GST filing for small businesses. Fully remote, based in Chennai, India. Fees based on transaction volume. Zoho Books, Tally or Xero.",
   keywords: [
     "bookkeeping services",
+    "monthly bookkeeping services",
+    "GST filing for small business",
+    "GST return filing Chennai",
+    "outsourced bookkeeping India",
     "accounting services for startups",
     "accounting services for SMEs",
-    "outsourced bookkeeping India",
-    "monthly accounting services",
-    "GST filing support",
-    "GST reconciliation",
-    "TDS computation and filing",
-    "Tally accounting services",
     "Zoho Books accounting services",
+    "Tally accounting services",
+    "TDS return filing",
   ],
 } as const;
+
+/** Public profile URLs used for schema.org sameAs. Empty entries are skipped. */
+export const profiles: string[] = [site.social.facebook, site.social.googleBusinessProfile].filter(Boolean);
 
 export const whatsappHref = (message: string = site.contact.whatsappMessage) =>
   `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -58,3 +62,7 @@ export const navigation = [
   { label: "Pricing", href: "/pricing" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
+
+/** Accounting software we keep books in, in the approved display order. */
+export const software = ["Zoho Books", "Tally", "Xero"] as const;
+export const softwareList = "Zoho Books, Tally or Xero";

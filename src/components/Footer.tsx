@@ -8,13 +8,22 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="container-page grid gap-12 py-14 md:grid-cols-12">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-4">
           <Logo className="h-10 w-auto" />
           <p className="mt-5 max-w-sm leading-relaxed">
-            {site.tagline}. Bookkeeping, accounting, GST and TDS compliance and MIS reporting for startups and SMEs across
-            India.
+            Monthly bookkeeping and GST filing for small businesses. {site.workMode}, based in {site.location.city},{" "}
+            {site.location.country}.
           </p>
+          <a
+            href={site.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Decimerix Finalutions on Facebook"
+            className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-navy-800 hover:border-brand-400 hover:text-brand-600"
+          >
+            <Icon name="facebook" className="h-5 w-5" />
+          </a>
         </div>
 
         <nav aria-label="Footer pages" className="md:col-span-2">
@@ -27,11 +36,6 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/privacy" className="hover:text-brand-600">
-                Privacy Policy
-              </Link>
-            </li>
           </ul>
         </nav>
 
@@ -45,6 +49,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/gst-filing" className="hover:text-brand-600">
+                GST filing for small businesses
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -86,7 +95,14 @@ export function Footer() {
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
-          <p>Serving startups and SMEs across India.</p>
+          <p className="flex gap-5">
+            <Link href="/terms" className="hover:text-brand-600">
+              Terms
+            </Link>
+            <Link href="/privacy" className="hover:text-brand-600">
+              Privacy Policy
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

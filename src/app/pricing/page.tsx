@@ -1,42 +1,35 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/Icon";
-import { ButtonLink, PageHero, SectionHeading } from "@/components/ui";
-import { PricingTiers } from "@/components/sections";
-import { PricingCalculator } from "@/components/forms/PricingCalculator";
-import { pricingFactors } from "@/config/pricing";
+import { ButtonLink, CheckItem, PageHero, SectionHeading } from "@/components/ui";
+import { ContactForm } from "@/components/forms/ContactForm";
+import {
+  addOns,
+  additionalServices,
+  backlogNote,
+  bookkeepingIncludes,
+  countedOnce,
+  gstIncludes,
+  pricingBasis,
+  quoteNote,
+  setupNote,
+  transactionDefinition,
+} from "@/config/pricing";
+import { site } from "@/config/site";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Pricing: Monthly Accounting Fees Based on Transaction Volume",
+  title: "Pricing: Fees Based on Transaction Volume",
   description:
-    "Transparent, volume based pricing for outsourced bookkeeping and monthly accounting services. Use our calculator to find your tier and request a free quote for your business.",
+    "Monthly bookkeeping and GST filing fees based on your transaction volume. Tell us your volume and needs, and we will send you a quote.",
   path: "/pricing",
-  keywords: ["bookkeeping fees", "monthly accounting packages", "accounting pricing for startups"],
 });
 
 const faqs = [
-  {
-    q: "What counts as a transaction?",
-    a: "Any entry recorded in your books: sales invoices, purchase bills, expenses, receipts, payments, journal entries and bank transactions that are not already covered by another entry.",
-  },
-  {
-    q: "Why is pricing based on transaction volume?",
-    a: "Volume is the most reliable indicator of the work involved each month. It ensures that a business with a few transactions does not pay the same as one with thousands.",
-  },
-  {
-    q: "Is the calculator result a final quotation?",
-    a: "No. The calculator gives an indicative tier and engagement category. We confirm the final monthly fee in writing after reviewing your transaction volume, registrations and scope of work.",
-  },
-  {
-    q: "What happens if my volume changes?",
-    a: "We review volumes periodically. If your business moves into a different tier for a sustained period, we discuss the change with you before revising the fee.",
-  },
-  {
-    q: "Do you handle backlog or historical cleanup?",
-    a: "Yes. Historical accounting cleanup is quoted separately as a one time engagement, based on the period and the condition of existing records.",
-  },
+  { q: "How is my fee set?", a: "By your monthly transaction volume and whether you need GST filing. We quote after a short call." },
+  { q: "What counts as a transaction?", a: transactionDefinition },
+  { q: "Is TDS included?", a: "No. TDS is a separate add-on, quoted on your volume." },
+  { q: "Do you handle backlog?", a: backlogNote },
 ];
 
 export default function PricingPage() {
@@ -46,66 +39,113 @@ export default function PricingPage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <PageHero
         eyebrow="Pricing"
-        title="Pay for the accounting work your business actually generates."
-        intro="Our monthly fee is based primarily on your transaction volume, then adjusted for bank accounts, GST registrations, locations, payroll, inventory and reporting needs."
+        title="Pricing based on your transaction volume."
+        intro="Your monthly fee depends on how many transactions you have and what you need. Ask us for a quote."
       >
-        <ButtonLink href="#calculator" size="lg" arrow>
-          Calculate my tier
+        <ButtonLink href="#quote" size="lg" arrow>
+          Request a quote
         </ButtonLink>
       </PageHero>
 
-      <section className="py-20 sm:py-24">
+      {/* How fees are set */}
+      <section className="py-16 sm:py-20">
         <div className="container-page">
-          <SectionHeading
-            eyebrow="Transaction volume tiers"
-            title="Five tiers, one transparent approach."
-            intro="Find the tier that matches your typical month. Each tier includes the services listed, and the final scope is agreed with you."
-          />
-          <PricingTiers />
-        </div>
-      </section>
-
-      <section className="border-y border-line bg-surface py-20 sm:py-24">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow="What affects your fee"
-            title="Beyond volume: the factors we consider."
-            intro="Two businesses with the same number of transactions can need very different levels of work. These factors help us price fairly."
-          />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {pricingFactors.map((f, i) => (
-              <div key={f.title} data-reveal style={{ transitionDelay: `${i * 40}ms` }} className="flex gap-4 rounded-2xl border border-line bg-white p-5">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
-                  <Icon name="check" className="h-4 w-4" />
+          <SectionHeading eyebrow="How it works" title="How we set your fee." />
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {pricingBasis.map((b, i) => (
+              <div key={b.title} data-reveal style={{ transitionDelay: `${i * 60}ms` }} className="rounded-2xl border border-line bg-white p-6 shadow-card">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy-800 font-display font-bold text-white">
+                  {i + 1}
                 </span>
-                <div>
-                  <h3 className="font-bold">{f.title}</h3>
-                  <p className="mt-1 text-[0.9375rem] leading-relaxed">{f.text}</p>
-                </div>
+                <h3 className="mt-4 text-lg font-bold">{b.title}</h3>
+                <p className="mt-1.5 leading-relaxed">{b.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="calculator" className="scroll-mt-20 py-20 sm:py-24">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow="Pricing enquiry calculator"
-            title="Find your tier and request a quote."
-            intro="Answer a few questions about your business. You will see your indicative tier and engagement category, and our team will confirm the final fee."
-          />
-          <div className="mt-12">
-            <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-surface" />}>
-              <PricingCalculator />
-            </Suspense>
+      {/* What is included */}
+      <section className="border-y border-line bg-surface py-16 sm:py-20">
+        <div className="container-page grid gap-6 md:grid-cols-2">
+          <div data-reveal className="rounded-2xl border border-line bg-white p-6 sm:p-8">
+            <h2 className="text-2xl font-bold">Bookkeeping includes</h2>
+            <ul className="mt-5 grid gap-3">
+              {bookkeepingIncludes.map((i) => (
+                <CheckItem key={i}>{i}</CheckItem>
+              ))}
+            </ul>
+          </div>
+          <div data-reveal className="rounded-2xl border border-brand-400/50 bg-white p-6 sm:p-8">
+            <h2 className="text-2xl font-bold">Books + GST filing adds</h2>
+            <ul className="mt-5 grid gap-3">
+              {gstIncludes.map((i) => (
+                <CheckItem key={i}>{i}</CheckItem>
+              ))}
+            </ul>
+          </div>
+          <div data-reveal className="rounded-2xl border border-line bg-white p-6 text-[0.9375rem] leading-relaxed sm:p-8 md:col-span-2">
+            <h2 className="text-xl font-bold">Setup and backlog</h2>
+            <p className="mt-3">{setupNote}</p>
+            <p className="mt-2">{backlogNote}</p>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line bg-surface py-20 sm:py-24">
-        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-          <SectionHeading eyebrow="Questions" title="Pricing questions, answered." />
+      {/* Add-ons and additional services */}
+      <section className="py-16 sm:py-20">
+        <div className="container-page">
+          <SectionHeading eyebrow="Add-ons" title="Separate add-ons." intro="Not included in the monthly fee. Quoted for your business." />
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {addOns.map((a) => (
+              <div key={a.id} id={`addon-${a.id}`} data-reveal className="flex flex-col rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8">
+                <h3 className="text-2xl font-bold">{a.title}</h3>
+                <p className="mt-2 text-[0.9375rem]">{a.pricing}</p>
+                <ul className="mt-5 grid flex-1 content-start gap-3">
+                  {a.includes.map((i) => (
+                    <CheckItem key={i}>{i}</CheckItem>
+                  ))}
+                </ul>
+                <ButtonLink href={`/contact?service=${a.enquiry}`} variant="secondary" className="mt-6 self-start">
+                  Ask for a quote
+                </ButtonLink>
+              </div>
+            ))}
+          </div>
+          <div data-reveal className="mt-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+            <p className="eyebrow">Priced on request</p>
+            <h2 className="mt-2 text-2xl font-bold">Additional services</h2>
+            <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {additionalServices.map((s) => (
+                <div key={s.title}>
+                  <dt className="font-bold text-navy-800">{s.title}</dt>
+                  <dd className="mt-0.5 text-[0.9375rem] leading-relaxed">{s.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Transactions */}
+      <section id="transactions" className="scroll-mt-24 border-y border-line bg-surface py-16 sm:py-20">
+        <div className="container-page">
+          <SectionHeading eyebrow="Definitions" title="What counts as a transaction?" intro={transactionDefinition} />
+          <div data-reveal className="mt-8 rounded-2xl border border-line bg-white p-6 sm:p-8">
+            <h3 className="text-lg font-bold">Counted once each</h3>
+            <ul className="mt-4 grid gap-x-8 gap-y-2.5 text-[0.9375rem] md:grid-cols-2">
+              {countedOnce.map((i) => (
+                <CheckItem key={i}>{i}</CheckItem>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="py-16 sm:py-20">
+        <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <SectionHeading eyebrow="Questions" title="Pricing questions." />
           <div className="divide-y divide-line rounded-2xl border border-line bg-white" data-reveal>
             {faqs.map((f) => (
               <details key={f.q} className="group p-5 sm:p-6">
@@ -124,7 +164,30 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <CtaBand title="Need a tailored engagement?" text="Multiple entities, a large backlog or a specific reporting requirement? Tell us and we will design a custom scope." />
+      {/* Quote request */}
+      <section id="quote" className="scroll-mt-20 border-t border-line bg-surface py-16 sm:py-20">
+        <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.5fr]">
+          <div>
+            <SectionHeading eyebrow="Get a quote" title="Request your quote." intro={quoteNote} />
+            <ul className="mt-6 grid gap-3 text-[0.9375rem]">
+              <li className="flex items-center gap-3">
+                <Icon name="clock" className="h-5 w-5 text-brand-600" /> We reply {site.responseTime}.
+              </li>
+              <li className="flex items-center gap-3">
+                <Icon name="phone" className="h-5 w-5 text-brand-600" />
+                <a href={site.contact.phoneHref} className="font-semibold text-navy-800 hover:text-brand-600">
+                  Prefer to call? {site.contact.phoneDisplay}
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className="rounded-3xl border border-line bg-white p-6 shadow-lift sm:p-9">
+            <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface" />}>
+              <ContactForm defaultService="bookkeeping-gst" source="pricing" />
+            </Suspense>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

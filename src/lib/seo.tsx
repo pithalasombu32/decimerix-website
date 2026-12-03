@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/config/site";
+import { profiles, site, software } from "@/config/site";
 import { services } from "@/config/services";
 
 export function pageMetadata({
@@ -41,12 +41,19 @@ export function organisationJsonLd() {
     name: site.name,
     slogan: site.tagline,
     url: site.url,
-    logo: `${site.url}/brand/decimerix-logo-trimmed.png`,
+    logo: `${site.url}/brand/decimerix-logo.webp`,
     image: `${site.url}/brand/og-image.png`,
     email: site.contact.email,
     telephone: site.contact.phoneDisplay.replace(/\s/g, ""),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: site.location.city,
+      addressRegion: site.location.region,
+      addressCountry: site.location.countryCode,
+    },
     areaServed: { "@type": "Country", name: site.country },
-    ...(site.profiles.length ? { sameAs: site.profiles } : {}),
+    ...(profiles.length ? { sameAs: profiles } : {}),
+    knowsAbout: ["Bookkeeping", "GST filing", "TDS", ...software],
     knowsLanguage: ["en"],
     contactPoint: [
       {

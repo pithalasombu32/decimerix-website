@@ -1,6 +1,6 @@
 /**
- * Central service catalogue. Add, remove or reorder services here;
- * the Services page, home highlights, forms and footer all read from this list.
+ * Central service catalogue. The Services page, home highlights, footer and
+ * enquiry form all read from this file. No prices are published.
  */
 
 export type IconName =
@@ -27,142 +27,93 @@ export type Service = {
   description: string;
   icon: IconName;
   items: string[];
-  outcome: string;
-  /** Additional services are offered within a monthly engagement, not as a separate package. */
-  addOn?: boolean;
+  /** One line on how the service is priced. */
+  pricing: string;
+  /** Enquiry form service to preselect from this section. */
+  enquiry: EnquiryServiceId;
 };
 
 export const services: Service[] = [
   {
     id: "bookkeeping",
-    title: "Bookkeeping and Accounting",
-    short: "Accurate books, closed on time every month.",
-    description:
-      "We record, reconcile and close your books every month so that your ledgers are always current, accurate and ready for review, compliance or fundraising.",
+    title: "Monthly bookkeeping",
+    short: "Your books recorded, reconciled and closed every month.",
+    description: "We keep your books current in Zoho Books, Tally or Xero and close them every month.",
     icon: "ledger",
     items: [
-      "Daily transaction recording",
-      "Sales and purchase accounting",
-      "Ledger maintenance",
-      "Bank reconciliation",
-      "Accounts payable and receivable",
-      "Monthly closing",
-      "Financial statement preparation",
+      "Sales, purchases, expenses, receipts, payments and journals",
+      "Bank and cash reconciliation",
+      "Monthly profit and loss, balance sheet and trial balance",
     ],
-    outcome: "Reconciled books and a clean monthly close.",
+    pricing: "Priced on your monthly transaction volume.",
+    enquiry: "bookkeeping",
   },
   {
     id: "gst",
-    title: "GST Compliance",
-    short: "Return preparation, reconciliation and filing support.",
-    description:
-      "We prepare your GST returns from reconciled books, match your input tax credit against GSTR-2B and keep your sales and purchase data consistent with what is reported.",
+    title: "GST filing",
+    short: "Monthly or QRMP returns from reconciled books.",
+    description: "Add GST filing to your bookkeeping package. Returns are prepared from reconciled books.",
     icon: "gst",
-    items: [
-      "GST return preparation and filing support",
-      "GSTR-1 and GSTR-3B",
-      "GSTR-2B and ITC reconciliation",
-      "Sales and purchase reconciliation",
-      "Support with GST notices and assessments: documentation, reconciliation and draft replies",
-    ],
-    outcome: "Returns prepared on time with fully reconciled input tax credit.",
+    items: ["GSTR-1 and GSTR-3B (monthly or QRMP)", "ITC reconciliation with GSTR-2B", "GST payment computation"],
+    pricing: "Priced with bookkeeping, on your monthly transaction volume.",
+    enquiry: "bookkeeping-gst",
   },
   {
     id: "tds",
-    title: "TDS and Taxation",
-    short: "Correct deductions, timely returns, clean reconciliations.",
-    description:
-      "We compute TDS on every applicable payment, prepare quarterly returns and reconcile deductions with Form 26AS and TRACES records.",
+    title: "TDS",
+    short: "Computation, challans, quarterly returns and Form 16.",
+    description: "A separate add-on, not part of any package. Priced on your volume.",
     icon: "tds",
     items: [
       "TDS computation",
-      "TDS return preparation and filing",
-      "TDS reconciliation",
-      "Tax documentation and compliance support",
+      "Challan 281 support",
+      "Quarterly 24Q and 26Q returns",
+      "Form 16 and Form 16A",
     ],
-    outcome: "Accurate deductions and returns without last minute surprises.",
+    pricing: "Quoted on deductees, challans and returns per quarter.",
+    enquiry: "tds",
   },
   {
-    id: "reporting",
-    title: "Financial Reporting and MIS",
-    short: "Monthly reports that support better decisions.",
-    description:
-      "We turn your accounts into clear monthly reports and management dashboards that show performance, cash position and the variances that need your attention.",
+    id: "mis",
+    title: "Custom reports and MIS dashboards",
+    short: "Reports in your format and MIS dashboards.",
+    description: "A separate add-on, not part of any package. Built around the numbers you track.",
     icon: "report",
-    items: [
-      "Monthly profit and loss statement",
-      "Balance sheet",
-      "Cash flow statement",
-      "Management information system (MIS) reports",
-      "Budget versus actual analysis",
-      "Variance analysis",
-      "Excel reporting and dashboards",
-    ],
-    outcome: "A monthly report pack with observations, not just numbers.",
+    items: ["Customised reports in your format", "MIS dashboards"],
+    pricing: "Quoted on scope and frequency.",
+    enquiry: "mis",
   },
   {
-    id: "software",
-    title: "Accounting Software and Process Support",
-    short: "Tally Prime, Zoho Books and Excel, set up properly.",
-    description:
-      "We set up and improve your accounting system, structure your chart of accounts and clean up historical records so that your books are reliable from the ground up.",
+    id: "additional",
+    title: "Additional services",
+    short: "GST registration, GSTR-9, ERP setup and clean-up.",
+    description: "One-off and occasional work, priced on request.",
     icon: "software",
     items: [
-      "Tally Prime",
-      "Zoho Books",
-      "Advanced Excel",
-      "Accounting system setup",
-      "Chart of accounts structuring",
-      "Accounting process improvement",
-      "Historical accounting cleanup",
+      "GST registration, amendments and cancellation",
+      "GSTR-9 reconciliation and filing",
+      "Accounting process evaluation: documentation and month-end close",
+      "ERP implementation in Zoho Books, Tally or Xero",
+      "Backlog clean-up",
+      "ITR and payroll",
     ],
-    outcome: "A well structured system that your team can rely on.",
-  },
-  {
-    id: "payroll-inventory",
-    title: "Payroll and Inventory Accounting",
-    short: "Payroll entries and stock accounting, handled with your books.",
-    description:
-      "Where your business needs it, we account for payroll and inventory alongside your regular bookkeeping so that costs, stock values and margins are reported correctly.",
-    icon: "payroll",
-    addOn: true,
-    items: [
-      "Monthly payroll accounting entries",
-      "Salary and statutory deduction reconciliation",
-      "Inventory and stock accounting",
-      "Stock valuation and cost of goods sold reporting",
-    ],
-    outcome: "Payroll and stock figures that agree with your books.",
+    pricing: "Priced on request.",
+    enquiry: "other",
   },
 ];
 
-/** Services offered as standalone choices (excludes add-ons). */
-export const coreServices = services.filter((s) => !s.addOn);
-
-export const serviceOptions = [
-  ...services.map((s) => ({ value: s.id, label: s.title })),
-  { value: "custom", label: "Custom requirement or not sure yet" },
-];
-
-export const softwareOptions = [
-  "Tally Prime",
-  "Tally ERP 9",
-  "Zoho Books",
-  "QuickBooks",
-  "Excel or spreadsheets",
-  "Other software",
-  "No accounting software yet",
+/** Services offered in the enquiry form. Keep these ids stable: they appear in links and emails. */
+export const enquiryServices = [
+  { value: "bookkeeping", label: "Bookkeeping" },
+  { value: "bookkeeping-gst", label: "Bookkeeping + GST" },
+  { value: "gst-registration", label: "GST registration" },
+  { value: "tds", label: "TDS" },
+  { value: "mis", label: "Custom reports and MIS dashboards" },
+  { value: "erp", label: "ERP implementation" },
+  { value: "backlog", label: "Backlog clean-up" },
+  { value: "other", label: "Other" },
 ] as const;
 
-export const businessTypes = [
-  "Startup",
-  "Private limited company",
-  "Limited liability partnership (LLP)",
-  "Partnership firm",
-  "Proprietorship",
-  "Trading or distribution",
-  "Manufacturing",
-  "Services or agency",
-  "E-commerce or D2C",
-  "Other",
-] as const;
+export type EnquiryServiceId = (typeof enquiryServices)[number]["value"];
+
+export const serviceLabel = (id: string) => enquiryServices.find((s) => s.value === id)?.label ?? id;

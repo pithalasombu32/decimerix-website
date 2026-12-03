@@ -76,8 +76,8 @@ export function SectionHeading({
   as?: "h1" | "h2";
 }) {
   return (
-    <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} data-reveal>
-      {eyebrow && <p className={`eyebrow ${align === "center" ? "justify-center" : ""}`}>{eyebrow}</p>}
+    <div className={align === "center" ? "max-w-2xl md:mx-auto md:text-center" : "max-w-2xl"} data-reveal>
+      {eyebrow && <p className={`eyebrow ${align === "center" ? "md:justify-center" : ""}`}>{eyebrow}</p>}
       <Tag className={`mt-3 font-bold ${Tag === "h1" ? "text-4xl sm:text-5xl" : "text-3xl sm:text-[2.5rem]"} leading-[1.12]`}>
         {title}
       </Tag>
