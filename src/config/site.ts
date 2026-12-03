@@ -24,8 +24,8 @@ export const site = {
   },
   social: {
     facebook: "https://www.facebook.com/profile.php?id=61596846190841",
-    // TODO: add the Google Business Profile URL here once verification completes. Do not guess it.
-    googleBusinessProfile: "",
+    /** Google Business Profile share link (verified profile). */
+    googleBusinessProfile: "https://share.google/gdTr8fY2RL6YGWVUq",
   },
   /** Response commitment shown on the site. Confirm or edit before launch. */
   responseTime: "within one business day",

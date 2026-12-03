@@ -76,6 +76,23 @@ export function organisationJsonLd() {
   };
 }
 
+/**
+ * WebSite schema for the home page. Google uses `name` (and `alternateName`)
+ * to choose the site name shown above search results instead of the domain.
+ */
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    name: site.name,
+    alternateName: [site.shortName, "decimerix.com"],
+    url: `${site.url}/`,
+    publisher: { "@id": `${site.url}/#organization` },
+    inLanguage: "en-IN",
+  };
+}
+
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",

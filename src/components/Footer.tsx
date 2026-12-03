@@ -15,15 +15,28 @@ export function Footer() {
             Monthly bookkeeping and GST filing for small businesses. {site.workMode}, based in {site.location.city},{" "}
             {site.location.country}.
           </p>
-          <a
-            href={site.social.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Decimerix Finalutions on Facebook"
-            className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-navy-800 hover:border-brand-400 hover:text-brand-600"
-          >
-            <Icon name="facebook" className="h-5 w-5" />
-          </a>
+          <div className="mt-5 flex gap-3">
+            <a
+              href={site.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Decimerix Finalutions on Facebook"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-navy-800 hover:border-brand-400 hover:text-brand-600"
+            >
+              <Icon name="facebook" className="h-5 w-5" />
+            </a>
+            {site.social.googleBusinessProfile && (
+              <a
+                href={site.social.googleBusinessProfile}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Decimerix Finalutions on Google: reviews and profile"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-navy-800 hover:border-brand-400 hover:text-brand-600"
+              >
+                <Icon name="google" className="h-5 w-5" />
+              </a>
+            )}
+          </div>
         </div>
 
         <nav aria-label="Footer pages" className="md:col-span-2">
