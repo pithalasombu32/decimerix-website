@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import { ButtonLink, CheckItem, SectionHeading } from "@/components/ui";
 import { ProcessSteps, ServicesGrid, WhyChoose } from "@/components/sections";
 import { JsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
-import { site, software, whatsappHref } from "@/config/site";
+import { site, whatsappHref } from "@/config/site";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -52,16 +52,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Software strip */}
-      <section aria-label="Software we work with" className="border-y border-line bg-surface">
+      {/* Tools strip */}
+      <section aria-label="Tools we use" className="border-y border-line bg-surface">
         <div className="container-page flex flex-col items-center gap-4 py-6 sm:flex-row sm:justify-between">
-          <p className="text-sm font-semibold text-muted">Experts in</p>
-          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2">
-            {software.map((name) => name.replace("Zoho Books", "Zoho")).map((t) => (
-              <li key={t} className="font-display text-base font-bold text-navy-800/70">
-                {t}
-              </li>
-            ))}
+          <p className="text-sm font-semibold text-muted">Tools we use</p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+            <li className="flex items-center gap-3">
+              {/* Zoho's dark-background logo, shown unaltered on a navy badge (Decimerix is an authorised Zoho partner). */}
+              <span className="inline-flex items-center rounded-lg bg-navy-800 px-2.5 py-1.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/partners/zoho-logo-darkbg.webp" alt="Zoho" width={279} height={120} className="h-7 w-auto" />
+              </span>
+              <span className="font-display text-base font-bold text-navy-800/80">Zoho Partner</span>
+            </li>
+            <li aria-hidden="true" className="hidden h-6 w-px bg-line sm:block" />
+            <li className="font-display text-base font-bold text-navy-800/70">Expert in Xero and Tally</li>
           </ul>
         </div>
       </section>

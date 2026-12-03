@@ -25,6 +25,15 @@ export function Footer() {
             >
               <Icon name="facebook" className="h-5 w-5" />
             </a>
+            <a
+              href={site.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Decimerix Finalutions on LinkedIn"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-navy-800 hover:border-brand-400 hover:text-brand-600"
+            >
+              <Icon name="linkedin" className="h-5 w-5" />
+            </a>
             {site.social.googleBusinessProfile && (
               <a
                 href={site.social.googleBusinessProfile}

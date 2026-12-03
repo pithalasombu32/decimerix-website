@@ -1,6 +1,6 @@
 import type { IconName } from "@/config/services";
 
-export type ExtraIcon = "whatsapp" | "phone" | "mail" | "arrow" | "menu" | "close" | "lock" | "eye" | "refresh" | "doc" | "users" | "facebook" | "google";
+export type ExtraIcon = "whatsapp" | "phone" | "mail" | "arrow" | "menu" | "close" | "lock" | "eye" | "refresh" | "doc" | "users" | "facebook" | "google" | "linkedin";
 
 const paths: Record<IconName | ExtraIcon, React.ReactNode> = {
   ledger: (
@@ -125,11 +125,19 @@ const paths: Record<IconName | ExtraIcon, React.ReactNode> = {
   whatsapp: null,
   facebook: null,
   google: null,
+  linkedin: null,
 };
 
 export type AnyIcon = IconName | ExtraIcon;
 
 export function Icon({ name, className = "h-5 w-5" }: { name: AnyIcon; className?: string }) {
+  if (name === "linkedin") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A1.97 1.97 0 1 0 5.25 7a1.97 1.97 0 0 0 0-3.94ZM20.44 13.4c0-3.24-1.73-4.75-4.04-4.75a3.5 3.5 0 0 0-3.16 1.74V8.5H9.87c.04.98 0 11.5 0 11.5h3.37v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.6V20h3.37l-.18-6.6Z" />
+      </svg>
+    );
+  }
   if (name === "google") {
     return (
       <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
