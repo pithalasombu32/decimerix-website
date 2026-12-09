@@ -7,9 +7,9 @@ import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { site, softwareList } from "@/config/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us: A Team of Accounting Professionals",
+  title: "About Us: A Team of Accounting and Tax Professionals",
   description:
-    "Decimerix Finalutions is a fully remote team of accounting professionals in Chennai, India, providing monthly bookkeeping and GST filing to small businesses.",
+    "Decimerix Finalutions is a fully remote team of accounting and tax professionals in Chennai, India, providing monthly bookkeeping and GST filing to small businesses.",
   path: "/about",
 });
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])} />
       <PageHero
         eyebrow="About Decimerix"
-        title="A team of accounting professionals."
+        title="A team of accounting and tax professionals."
         intro={`We keep small businesses' books accurate and their GST filings on time. ${site.workMode}, based in ${site.location.city}, ${site.location.country}.`}
       >
         <ButtonLink href="/contact" size="lg" arrow>
