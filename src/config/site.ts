@@ -8,7 +8,7 @@ const phoneDigits = "917603988816";
 export const site = {
   name: "Decimerix Finalutions",
   shortName: "Decimerix",
-  tagline: "A Team of Accounting Professionals",
+  tagline: "A Team of Accounting and Tax Professionals",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.decimerix.com").replace(/\/$/, ""),
   locale: "en_IN",
   country: "India",
